@@ -1,0 +1,7 @@
+# Cupom Tefé — robots.txt
+# A página de pagamento usa a meta tag "noindex" (não bloqueamos por aqui
+# para que os buscadores possam ler e respeitar essa diretiva).
+User-agent: *
+Allow: /
+
+Sitemap: https://cupomtefe.com.br/sitemap.xml

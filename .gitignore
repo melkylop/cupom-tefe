@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+
+# Build de produção (gerado por `npm run build`)
+dist/
+
+# Resultados de testes Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

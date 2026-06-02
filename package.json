@@ -1,0 +1,27 @@
+{
+  "name": "cupom-tefe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page do Cupom Tefé — assinatura compre 1, leve 2 em Tefé/AM.",
+  "scripts": {
+    "serve": "http-server -p 8080 -c-1 .",
+    "serve:dist": "http-server dist -p 8080 -c-1",
+    "build": "node build.mjs",
+    "test": "playwright test",
+    "test:dist": "cross-env SERVE_DIR=dist playwright test",
+    "test:ui": "playwright test --ui",
+    "lint:html": "html-validate index.html pagamento.html politica-de-privacidade.html termos-de-uso.html",
+    "lint": "npm run lint:html",
+    "check": "npm run lint && npm run test",
+    "verify:build": "npm run build && npm run test:dist"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "cross-env": "^7.0.3",
+    "esbuild": "^0.25.12",
+    "html-minifier-terser": "^7.2.0",
+    "html-validate": "^9.0.0",
+    "http-server": "^14.1.1"
+  }
+}

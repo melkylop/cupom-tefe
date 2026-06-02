@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- ============================================================
+         SEGURANÇA — Content Security Policy (fallback via meta).
+         Os cabeçalhos completos (HSTS, X-Frame-Options, etc.) devem
+         ser servidos pelo host: ver _headers / vercel.json / .htaccess.
+         ============================================================ -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- ============================================================
+         SEO básico
+         ============================================================ -->
+    <title>Cupom Tefé — Compre 1, Leve 2 | Assinatura de descontos em Tefé/AM</title>
+    <meta name="description" content="Cupom Tefé: assinatura mensal que dá compre 1, leve 2 nas melhores lanchonetes, pizzarias, sorveterias e restaurantes de Tefé/AM. Planos a partir de R$ 29,90/mês, sem fidelidade — cancele quando quiser.">
+    <meta name="keywords" content="Cupom Tefé, compre 1 leve 2, cupom de desconto Tefé, assinatura Tefé, descontos Tefé AM, lanchonetes Tefé, pizzaria Tefé">
+    <meta name="author" content="Cupom Tefé">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#FFCC00">
+    <link rel="canonical" href="https://cupomtefe.com.br/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cupom Tefé">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://cupomtefe.com.br/">
+    <meta property="og:title" content="Cupom Tefé — Compre 1, Leve 2 em Tefé/AM">
+    <meta property="og:description" content="Assinatura mensal de descontos: compre um e leve o segundo por nossa conta nos parceiros de Tefé. A partir de R$ 29,90/mês.">
+    <meta property="og:image" content="https://cupomtefe.com.br/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cupom Tefé — cidade em dobro">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cupom Tefé — Compre 1, Leve 2 em Tefé/AM">
+    <meta name="twitter:description" content="Assinatura mensal de descontos em Tefé/AM. A partir de R$ 29,90/mês, sem fidelidade.">
+    <meta name="twitter:image" content="https://cupomtefe.com.br/og-image.png">
+
+    <!-- Ícones / PWA -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ============================================================
+         Dados estruturados (JSON-LD) — Organização, FAQ e Ofertas
+         ============================================================ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Cupom Tefé",
+      "description": "Assinatura mensal de cupons compre 1, leve 2 em estabelecimentos parceiros de Tefé/AM.",
+      "url": "https://cupomtefe.com.br/",
+      "email": "contato@cupomtefe.com.br",
+      "areaServed": { "@type": "City", "name": "Tefé", "addressRegion": "AM", "addressCountry": "BR" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Tefé", "addressRegion": "AM", "addressCountry": "BR" },
+      "priceRange": "R$29,90 - R$59,90",
+      "makesOffer": [
+        { "@type": "Offer", "name": "Explorador Iniciante", "price": "29.90", "priceCurrency": "BRL", "category": "Assinatura mensal" },
+        { "@type": "Offer", "name": "Explorador Experiente", "price": "39.90", "priceCurrency": "BRL", "category": "Assinatura mensal" },
+        { "@type": "Offer", "name": "Explorador Profissional", "price": "59.90", "priceCurrency": "BRL", "category": "Assinatura mensal" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Como funciona o compre 1 ganhe 1?", "acceptedAnswer": { "@type": "Answer", "text": "Você escolhe um produto, paga normalmente e leva o segundo grátis. Basta apresentar o cupom do app no parceiro." } },
+        { "@type": "Question", "name": "Posso cancelar quando quiser?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A assinatura é mensal, sem multa. Cancela direto pelo app, em segundos." } },
+        { "@type": "Question", "name": "Em quais bairros funciona?", "acceptedAnswer": { "@type": "Answer", "text": "Cupom Tefé atende toda a cidade de Tefé/AM. Nossos parceiros estão nos principais bairros, e novos chegam toda semana." } },
+        { "@type": "Question", "name": "Os cupons acumulam?", "acceptedAnswer": { "@type": "Answer", "text": "Os cupons são liberados mês a mês conforme o plano. Não acumulam para o mês seguinte." } },
+        { "@type": "Question", "name": "Quais formas de pagamento?", "acceptedAnswer": { "@type": "Answer", "text": "Cartão de crédito, débito recorrente e Pix automático, processados por provedor certificado com criptografia." } }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Acessibilidade: pular direto para o conteúdo -->
+    <a class="skip-link" href="#hero">Pular para o conteúdo</a>
+
+    <!-- H1 único da página (visualmente oculto; os slides usam H2) -->
+    <h1 class="visually-hidden">Cupom Tefé — assinatura de cupons compre 1, leve 2 nos parceiros de Tefé/AM</h1>
+
+    <!-- Estrelas decorativas -->
+    <div class="star-decor star-decor-1" aria-hidden="true">✦</div>
+    <div class="star-decor star-decor-2" aria-hidden="true">✦</div>
+    <div class="star-decor star-decor-3" aria-hidden="true">✦</div>
+    <div class="star-decor star-decor-4" aria-hidden="true">✦</div>
+    <div class="star-decor star-decor-5" aria-hidden="true">✦</div>
+    <div class="star-decor star-decor-6" aria-hidden="true">✦</div>
+
+    <!-- Navegação topo -->
+    <nav class="topnav" aria-label="Navegação principal">
+        <a href="#hero" class="brand">
+            <span class="brand-name">CUPOM<span class="brand-dot">●</span>TEFÉ</span>
+            <span class="brand-sub">cidade em dobro</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+            <ul class="nav-left">
+                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#parceiros">Parceiros</a></li>
+            </ul>
+            <ul class="nav-right">
+                <li><a href="#contato">Contato</a></li>
+                <li>
+                    <button class="sound-btn" id="soundBtn" aria-label="Alternar som" aria-pressed="false">
+                        <span>Som off</span>
+                        <span class="sound-icon" aria-hidden="true">🔇</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO carrossel -->
+    <section class="hero" id="hero">
+        <div class="carousel" id="carousel">
+
+            <!-- SLIDE 1: HAMBÚRGUER -->
+            <article class="slide active" data-bg="#FFCC00">
+                <div class="slide-left">
+                    <div class="burst burst-red">
+                        <svg viewBox="0 0 200 200" class="burst-shape" aria-hidden="true">
+                            <path d="M100,5 L115,40 L155,20 L150,60 L195,55 L165,90 L195,125 L150,120 L160,160 L115,140 L100,195 L85,140 L40,160 L50,120 L5,125 L35,90 L5,55 L50,60 L45,20 L85,40 Z"
+                                fill="white" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="burst-text">
+                            <em>combo</em>
+                            <strong>FOME<br>DUPLA</strong>
+                        </div>
+                    </div>
+                    <span class="star-mini" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="slide-center">
+                    <div class="tray" data-color="red">
+                        <!-- Bandeja vermelha com hambúrguer -->
+                        <svg viewBox="0 0 500 500" class="tray-svg" aria-hidden="true">
+                            <!-- Anel orbital atrás -->
+                            <ellipse cx="250" cy="290" rx="220" ry="60" fill="#E83C26"/>
+                            <!-- Sombra da bandeja -->
+                            <ellipse cx="250" cy="310" rx="190" ry="18" fill="#0a0a0a" opacity="0.18"/>
+                            <!-- Bandeja -->
+                            <path d="M70,260 L430,260 L400,330 L100,330 Z" fill="#E83C26" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M70,260 L430,260 L420,275 L80,275 Z" fill="#FF6F5C" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+
+                            <!-- Plataforma esq -->
+                            <rect x="110" y="220" width="100" height="50" rx="6" fill="#C42E1B" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="160" cy="222" rx="50" ry="10" fill="#FF6F5C" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <!-- Plataforma dir -->
+                            <rect x="280" y="200" width="130" height="70" rx="8" fill="#C42E1B" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="345" cy="202" rx="65" ry="12" fill="#FF6F5C" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <!-- Hambúrguer -->
+                            <g transform="translate(345 145)">
+                                <!-- Pão top -->
+                                <path d="M-60,20 Q-60,-40 0,-40 Q60,-40 60,20 Z" fill="#F5B952" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                                <circle cx="-25" cy="-15" r="3" fill="#fff"/>
+                                <circle cx="0" cy="-25" r="3" fill="#fff"/>
+                                <circle cx="25" cy="-12" r="3" fill="#fff"/>
+                                <circle cx="-10" cy="-30" r="2.5" fill="#fff"/>
+                                <!-- Alface -->
+                                <path d="M-65,20 Q-55,15 -45,25 Q-35,15 -25,25 Q-15,15 -5,25 Q5,15 15,25 Q25,15 35,25 Q45,15 55,25 Q65,15 65,28 L65,35 L-65,35 Z" fill="#7FCE43" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                                <!-- Queijo -->
+                                <path d="M-65,35 L65,35 L65,52 Q55,60 45,52 Q35,60 25,52 Q15,60 5,52 Q-5,60 -15,52 Q-25,60 -35,52 Q-45,60 -55,52 Q-65,60 -65,52 Z" fill="#F9D547" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                                <!-- Carne -->
+                                <rect x="-65" y="52" width="130" height="22" rx="4" fill="#7A4626" stroke="#0a0a0a" stroke-width="5"/>
+                                <!-- Pão base -->
+                                <path d="M-60,74 Q-60,100 0,100 Q60,100 60,74 Z" fill="#E6A23C" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- Batatas frita -->
+                            <g transform="translate(160 175)">
+                                <rect x="-22" y="0" width="44" height="50" rx="3" fill="#E83C26" stroke="#0a0a0a" stroke-width="4"/>
+                                <rect x="-18" y="-30" width="6" height="35" fill="#F9D547" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="-8" y="-38" width="6" height="42" fill="#F9D547" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="2" y="-34" width="6" height="38" fill="#F9D547" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="12" y="-28" width="6" height="34" fill="#F9D547" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- Estrelinhas -->
+                            <text x="80" y="120" font-size="40" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="420" y="180" font-size="32" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="120" y="400" font-size="30" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="400" y="380" font-size="36" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <h2 class="big-title">
+                        FOME<br>
+                        EM<br>
+                        DOBRO.
+                    </h2>
+                    <div class="slide-desc">
+                        <p>Hambúrguer artesanal com batata e refri. Peça um. O segundo é por nossa conta.</p>
+                        <p>Vale em todas as lanchonetes parceiras de Tefé, todos os dias.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SLIDE 2: PIZZA -->
+            <article class="slide" data-bg="#FFCC00">
+                <div class="slide-left">
+                    <div class="burst burst-red">
+                        <svg viewBox="0 0 200 200" class="burst-shape" aria-hidden="true">
+                            <path d="M100,5 L115,40 L155,20 L150,60 L195,55 L165,90 L195,125 L150,120 L160,160 L115,140 L100,195 L85,140 L40,160 L50,120 L5,125 L35,90 L5,55 L50,60 L45,20 L85,40 Z"
+                                fill="white" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="burst-text">
+                            <em>oferta</em>
+                            <strong>PIZZA<br>DUPLA</strong>
+                        </div>
+                    </div>
+                    <span class="star-mini" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="slide-center">
+                    <div class="tray" data-color="blue">
+                        <svg viewBox="0 0 500 500" class="tray-svg" aria-hidden="true">
+                            <ellipse cx="250" cy="290" rx="220" ry="60" fill="#2BB8E0"/>
+                            <ellipse cx="250" cy="310" rx="190" ry="18" fill="#0a0a0a" opacity="0.18"/>
+                            <path d="M70,260 L430,260 L400,330 L100,330 Z" fill="#2BB8E0" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M70,260 L430,260 L420,275 L80,275 Z" fill="#7DDCF5" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+
+                            <rect x="100" y="220" width="100" height="50" rx="6" fill="#1A9BBE" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="150" cy="222" rx="50" ry="10" fill="#7DDCF5" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <rect x="280" y="200" width="130" height="70" rx="8" fill="#1A9BBE" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="345" cy="202" rx="65" ry="12" fill="#7DDCF5" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <!-- Refrigerante -->
+                            <g transform="translate(150 140)">
+                                <ellipse cx="0" cy="78" rx="32" ry="6" fill="#A1462C" stroke="#0a0a0a" stroke-width="4"/>
+                                <path d="M-32,78 L-25,15 L25,15 L32,78 Z" fill="#fff" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M-25,15 Q-25,5 -15,5 Q-10,-5 0,-5 Q10,-5 15,5 Q25,5 25,15 Z" fill="#fff" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M-22,10 Q-15,-5 0,-8 Q15,-5 22,10 Q22,18 0,18 Q-22,18 -22,10 Z" fill="#E83C26" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                                <rect x="-3" y="-30" width="6" height="35" fill="#0a0a0a"/>
+                                <ellipse cx="0" cy="-30" rx="6" ry="3" fill="#0a0a0a"/>
+                            </g>
+
+                            <!-- Fatia de pizza -->
+                            <g transform="translate(345 200)">
+                                <path d="M0,-50 L70,40 L-70,40 Z" fill="#F5B952" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M-50,15 Q-60,25 -55,40 L55,40 Q60,25 50,15 Q30,5 0,5 Q-30,5 -50,15 Z" fill="#F9D547" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                                <circle cx="-15" cy="20" r="8" fill="#E83C26" stroke="#0a0a0a" stroke-width="3"/>
+                                <circle cx="15" cy="25" r="8" fill="#E83C26" stroke="#0a0a0a" stroke-width="3"/>
+                                <circle cx="0" cy="35" r="6" fill="#E83C26" stroke="#0a0a0a" stroke-width="3"/>
+                                <circle cx="-25" cy="30" r="4" fill="#0a0a0a"/>
+                                <circle cx="25" cy="15" r="4" fill="#0a0a0a"/>
+                            </g>
+
+                            <text x="80" y="120" font-size="40" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="420" y="180" font-size="32" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="120" y="400" font-size="30" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="400" y="380" font-size="36" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <h2 class="big-title big-title-pizza">
+                        PIZZA<br>
+                        TÃO BOA<br>
+                        QUE VEM<br>
+                        EM PARES.
+                    </h2>
+                    <div class="slide-desc">
+                        <p>Massa fresca, queijo derretido, pepperoni. Compre uma redonda inteira.</p>
+                        <p>A segunda? Por nossa conta. Pizzaria parceira em todo bairro de Tefé.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SLIDE 3: AÇAÍ -->
+            <article class="slide" data-bg="#FFCC00">
+                <div class="slide-left">
+                    <div class="burst burst-red">
+                        <svg viewBox="0 0 200 200" class="burst-shape" aria-hidden="true">
+                            <path d="M100,5 L115,40 L155,20 L150,60 L195,55 L165,90 L195,125 L150,120 L160,160 L115,140 L100,195 L85,140 L40,160 L50,120 L5,125 L35,90 L5,55 L50,60 L45,20 L85,40 Z"
+                                fill="white" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="burst-text">
+                            <em>especial</em>
+                            <strong>AÇAÍ<br>DUPLO</strong>
+                        </div>
+                    </div>
+                    <span class="star-mini" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="slide-center">
+                    <div class="tray" data-color="purple">
+                        <svg viewBox="0 0 500 500" class="tray-svg" aria-hidden="true">
+                            <ellipse cx="250" cy="290" rx="220" ry="60" fill="#8B3DFF"/>
+                            <ellipse cx="250" cy="310" rx="190" ry="18" fill="#0a0a0a" opacity="0.18"/>
+                            <path d="M70,260 L430,260 L400,330 L100,330 Z" fill="#8B3DFF" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M70,260 L430,260 L420,275 L80,275 Z" fill="#B380FF" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+
+                            <rect x="110" y="220" width="100" height="50" rx="6" fill="#6F2DD4" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="160" cy="222" rx="50" ry="10" fill="#B380FF" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <rect x="280" y="200" width="130" height="70" rx="8" fill="#6F2DD4" stroke="#0a0a0a" stroke-width="4"/>
+                            <ellipse cx="345" cy="202" rx="65" ry="12" fill="#B380FF" stroke="#0a0a0a" stroke-width="4"/>
+
+                            <!-- Casquinha -->
+                            <g transform="translate(160 175)">
+                                <path d="M-22,0 L0,55 L22,0 Z" fill="#F5B952" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                                <line x1="-15" y1="10" x2="-10" y2="25" stroke="#0a0a0a" stroke-width="2"/>
+                                <line x1="-5" y1="10" x2="0" y2="35" stroke="#0a0a0a" stroke-width="2"/>
+                                <line x1="5" y1="10" x2="0" y2="35" stroke="#0a0a0a" stroke-width="2"/>
+                                <line x1="15" y1="10" x2="10" y2="25" stroke="#0a0a0a" stroke-width="2"/>
+                                <ellipse cx="0" cy="-15" rx="22" ry="15" fill="#fff" stroke="#0a0a0a" stroke-width="4"/>
+                                <path d="M-22,-15 Q-15,-35 0,-30 Q15,-35 22,-15 Z" fill="#fff" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- Açaí na tigela -->
+                            <g transform="translate(345 200)">
+                                <path d="M-55,5 Q-55,55 -45,65 L45,65 Q55,55 55,5 Z" fill="#3D1466" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>
+                                <ellipse cx="0" cy="5" rx="55" ry="15" fill="#5B1DD4" stroke="#0a0a0a" stroke-width="5"/>
+                                <!-- Toppings -->
+                                <circle cx="-25" cy="-2" r="6" fill="#FF4D8D" stroke="#0a0a0a" stroke-width="3"/>
+                                <circle cx="0" cy="-8" r="6" fill="#FF4D8D" stroke="#0a0a0a" stroke-width="3"/>
+                                <circle cx="25" cy="-2" r="6" fill="#FF4D8D" stroke="#0a0a0a" stroke-width="3"/>
+                                <rect x="-10" y="-22" width="20" height="10" rx="2" fill="#F9D547" stroke="#0a0a0a" stroke-width="3"/>
+                                <!-- Folhinhas verdes -->
+                                <ellipse cx="-15" cy="-15" rx="4" ry="2" fill="#7FCE43" stroke="#0a0a0a" stroke-width="2"/>
+                                <ellipse cx="15" cy="-15" rx="4" ry="2" fill="#7FCE43" stroke="#0a0a0a" stroke-width="2"/>
+                            </g>
+
+                            <text x="80" y="120" font-size="40" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="420" y="180" font-size="32" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="120" y="400" font-size="30" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                            <text x="400" y="380" font-size="36" fill="#fff" stroke="#0a0a0a" stroke-width="2">✦</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="slide-right">
+                    <h2 class="big-title">
+                        AÇAÍ<br>
+                        QUE<br>
+                        VEM<br>
+                        EM PAR.
+                    </h2>
+                    <div class="slide-desc">
+                        <p>O roxo de Tefé em dose dupla. Tigela com toppings inclusos.</p>
+                        <p>Energia da floresta para o dia inteiro. Sorveterias parceiras espalhadas pela cidade.</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Controles do carrossel -->
+        <div class="carousel-controls">
+            <button class="ctrl-btn" id="prevBtn" aria-label="Anterior">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                    <path d="M15 6l-6 6 6 6" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="dots" id="dots">
+                <span class="dot active"></span>
+                <span class="dot-line active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <button class="ctrl-btn" id="nextBtn" aria-label="Próximo">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                    <path d="M9 6l6 6-6 6" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Seta scroll -->
+        <div class="scroll-cue" aria-hidden="true">
+            <span>⌄</span>
+            <span>⌄</span>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="how" id="como-funciona">
+        <div class="how-inner">
+            <div class="how-titlebox">
+                <span class="star-big" aria-hidden="true">✦</span>
+                <h2 class="how-title">COMO<br>FUNCIONA</h2>
+            </div>
+
+            <div class="how-steps">
+                <button class="how-step active" data-step="1"><span class="step-num">1</span> Abra o app</button>
+                <button class="how-step" data-step="2"><span class="step-num">2</span> Escolha seu plano</button>
+                <button class="how-step" data-step="3"><span class="step-num">3</span> Mostre o cupom</button>
+                <button class="how-step" data-step="4"><span class="step-num">4</span> Leve em dobro</button>
+            </div>
+
+            <div class="how-detail" id="howDetail">
+                <p data-step="1"><strong>Baixe o app Cupom Tefé.</strong> Faça seu cadastro em 30 segundos e veja os parceiros próximos.</p>
+                <p data-step="2" hidden><strong>Comece pelo plano que combina com você.</strong> Três níveis, sem fidelidade, cancele quando quiser.</p>
+                <p data-step="3" hidden><strong>No estabelecimento, faça seu pedido e peça um igual.</strong> No momento do pagamento, informe que vai usar o Cupom Tefé e mostre o QR code gerado no app. O parceiro lê o cupom e valida sua refeição.</p>
+                <p data-step="4" hidden><strong>Pague um e leve dois.</strong> Tefé inteira em dobro.</p>
+            </div>
+
+            <div class="how-decor">
+                <span class="star-decor-inner s1" aria-hidden="true">✦</span>
+                <span class="star-decor-inner s2" aria-hidden="true">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="plans" id="planos">
+        <div class="plans-inner">
+            <div class="plans-titlebox">
+                <span class="star-big" aria-hidden="true">✦</span>
+                <h2 class="how-title">ESCOLHA<br>SUA ÓRBITA</h2>
+            </div>
+
+            <div class="plan-cards">
+                <article class="plan-card">
+                    <div class="plan-card-head">
+                        <span class="plan-tier">Nível 01</span>
+                        <h3>EXPLORADOR<br>INICIANTE</h3>
+                    </div>
+                    <div class="plan-card-price">
+                        <span>R$</span>
+                        <strong>29<small>,90</small></strong>
+                        <em>/mês</em>
+                    </div>
+                    <ul>
+                        <li>✦ 4 cupons "1 + 1" por mês</li>
+                        <li>✦ Acesso a lanchonetes</li>
+                        <li>✦ Ofertas mensais</li>
+                    </ul>
+                    <a href="pagamento.html?plano=iniciante" class="plan-btn">QUERO ESSE</a>
+                </article>
+
+                <article class="plan-card plan-featured">
+                    <span class="featured-tag">Mais escolhido</span>
+                    <div class="plan-card-head">
+                        <span class="plan-tier">Nível 02</span>
+                        <h3>EXPLORADOR<br>EXPERIENTE</h3>
+                    </div>
+                    <div class="plan-card-price">
+                        <span>R$</span>
+                        <strong>39<small>,90</small></strong>
+                        <em>/mês</em>
+                    </div>
+                    <ul>
+                        <li>✦ 10 cupons "1 + 1" por mês</li>
+                        <li>✦ Todas as categorias</li>
+                        <li>✦ Ofertas mensais</li>
+                        <li>✦ Atendimento via WhatsApp</li>
+                    </ul>
+                    <a href="pagamento.html?plano=experiente" class="plan-btn plan-btn-featured">QUERO ESSE</a>
+                </article>
+
+                <article class="plan-card">
+                    <div class="plan-card-head">
+                        <span class="plan-tier">Nível 03</span>
+                        <h3>EXPLORADOR<br>PROFISSIONAL</h3>
+                    </div>
+                    <div class="plan-card-price">
+                        <span>R$</span>
+                        <strong>59<small>,90</small></strong>
+                        <em>/mês</em>
+                    </div>
+                    <ul>
+                        <li>✦ Tudo do nível 2</li>
+                        <li>✦ Cupons ilimitados</li>
+                        <li>✦ Ofertas semanais</li>
+                        <li>✦ Acesso antecipado</li>
+                        <li>✦ Atendimento prioritário via WhatsApp</li>
+                        <li>✦ Brindes exclusivos</li>
+                    </ul>
+                    <a href="pagamento.html?plano=profissional" class="plan-btn">QUERO ESSE</a>
+                </article>
+            </div>
+
+            <p class="plan-note">Assinatura mensal · sem multa · cancele quando quiser</p>
+        </div>
+    </section>
+
+    <!-- PARCEIROS -->
+    <section class="partners" id="parceiros">
+        <div class="partners-inner">
+            <div class="partners-titlebox">
+                <span class="star-big" aria-hidden="true">✦</span>
+                <h2 class="how-title">PARCEIROS<br>EM ÓRBITA</h2>
+            </div>
+            <div class="partner-grid">
+                <div class="cat">🍔<strong>Lanchonetes</strong></div>
+                <div class="cat">🍕<strong>Pizzarias</strong></div>
+                <div class="cat">🍽️<strong>Restaurantes</strong></div>
+                <div class="cat">🍦<strong>Sorveterias</strong></div>
+                <div class="cat">☕<strong>Cafeterias</strong></div>
+                <div class="cat">💇<strong>Salões</strong></div>
+            </div>
+            <div class="partner-cta">
+                <h3>É dono de negócio em Tefé?</h3>
+                <p>Vire parceiro Cupom Tefé e atraia clientes novos toda semana.</p>
+                <!-- TODO: troque 559700000000 pelo número de WhatsApp real (DDI 55 + DDD + número) -->
+                <a href="https://wa.me/559700000000?text=Ol%C3%A1!%20Quero%20ser%20parceiro%20do%20Cupom%20Tef%C3%A9."
+                   class="plan-btn plan-btn-featured" target="_blank" rel="noopener noreferrer">QUERO SER PARCEIRO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="faq-inner">
+            <div class="faq-titlebox">
+                <span class="star-big" aria-hidden="true">✦</span>
+                <h2 class="how-title">DÚVIDAS<br>FREQUENTES</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Como funciona o "compre 1 ganhe 1"?</summary>
+                    <p>Você escolhe um produto, paga normalmente, e leva o segundo grátis. Basta apresentar o cupom do app no parceiro.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Posso cancelar quando quiser?</summary>
+                    <p>Sim. A assinatura é mensal, sem multa. Cancela direto pelo app, em segundos.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Em quais bairros funciona?</summary>
+                    <p>Cupom Tefé atende toda a cidade de Tefé/AM. Nossos parceiros estão nos principais bairros, e novos chegam toda semana.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Os cupons acumulam?</summary>
+                    <p>Os cupons são liberados mês a mês conforme o plano. Não acumulam para o mês seguinte — aproveite enquanto vale.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Quais formas de pagamento?</summary>
+                    <p>Cartão de crédito, débito recorrente e Pix automático. Tudo com criptografia.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contato">
+        <div class="footer-inner">
+            <div class="footer-arc" aria-hidden="true">
+                <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+                    <path d="M0,80 Q600,0 1200,80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+                </svg>
+            </div>
+
+            <div class="footer-logo" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="3"/>
+                    <ellipse cx="50" cy="50" rx="48" ry="12" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-20 50 50)"/>
+                </svg>
+            </div>
+
+            <h2 class="footer-msg">
+                TENTAMOS LANÇAR ISSO NA LUA.<br>
+                MAS A NASA NEGOU. POR ENQUANTO,<br>
+                FICA SÓ EM TEFÉ!
+            </h2>
+
+            <div class="footer-bottom">
+                <a href="mailto:contato@cupomtefe.com.br">contato@cupomtefe.com.br</a>
+                <span aria-hidden="true">·</span>
+                <!-- TODO: troque pelos perfis reais -->
+                <a href="https://instagram.com/cupomtefe" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://wa.me/559700000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+
+            <nav class="footer-legal" aria-label="Links legais">
+                <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                <span aria-hidden="true">·</span>
+                <a href="termos-de-uso.html">Termos de Uso</a>
+            </nav>
+
+            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM · CNPJ 00.000.000/0001-00</div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         Banner de consentimento de cookies (LGPD).
+         Fica oculto por padrão; o script.js o exibe quando não há
+         consentimento salvo e libera analytics somente após o "Aceitar".
+         ============================================================ -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite"
+         aria-label="Aviso de privacidade e cookies" hidden>
+        <p class="cookie-text">
+            🍪 Usamos cookies essenciais para o funcionamento do site. Com seu consentimento,
+            também usamos cookies de análise para melhorar sua experiência. Saiba mais na
+            <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+        </p>
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn cookie-btn-ghost" id="cookieReject">Só essenciais</button>
+            <button type="button" class="cookie-btn" id="cookieAccept">Aceitar todos</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

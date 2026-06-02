@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Mesma CSP do site (fallback via meta) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Página transacional: não deve ser indexada -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#FFCC00">
+    <title>Finalizar assinatura — Cupom Tefé</title>
+    <meta name="description" content="Conclua a assinatura do Cupom Tefé com segurança via Pix ou checkout certificado.">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <nav class="topnav" aria-label="Navegação principal">
+        <a href="index.html#hero" class="brand">
+            <span class="brand-name">CUPOM<span class="brand-dot">●</span>TEFÉ</span>
+            <span class="brand-sub">cidade em dobro</span>
+        </a>
+    </nav>
+
+    <main class="page-main" id="conteudo">
+        <div class="page-wrap">
+            <a href="index.html#planos" class="page-back">← Voltar aos planos</a>
+
+            <span class="pay-plan-badge" id="payBadge">Assinatura</span>
+            <h1 class="pay-title">Finalizar: <span id="payPlanName">seu plano</span></h1>
+            <p class="pay-price"><span id="payPrice">R$ —</span> <small>/mês · sem fidelidade</small></p>
+
+            <!-- Aviso de segurança: este site NÃO coleta dados de cartão -->
+            <div class="pay-secure-note">
+                <span aria-hidden="true">🔒</span>
+                <span>
+                    <strong>Pagamento seguro.</strong> Este site não coleta dados de cartão.
+                    O pagamento por cartão é processado por um provedor certificado <strong>PCI-DSS</strong>,
+                    em ambiente criptografado. Nunca compartilhe sua senha ou código do cartão por mensagem.
+                </span>
+            </div>
+
+            <!-- Opção 1: Pix -->
+            <section class="pay-option" aria-labelledby="opt-pix">
+                <h2 id="opt-pix"><span aria-hidden="true">⚡</span> Pix (mais rápido)</h2>
+                <p>Copie a chave Pix abaixo, pague o valor do plano e envie o comprovante pelo WhatsApp para ativarmos sua assinatura.</p>
+                <!-- TODO: troque pela sua chave Pix real (CNPJ, e-mail ou telefone) -->
+                <div class="pix-code" id="pixKey">contato@cupomtefe.com.br</div>
+                <button type="button" class="pay-btn pay-btn-copy" id="copyPix">Copiar chave Pix</button>
+                <a class="pay-btn pay-btn-wa" id="waPix" href="#" target="_blank" rel="noopener noreferrer">Enviar comprovante no WhatsApp</a>
+            </section>
+
+            <!-- Opção 2: Cartão / checkout certificado -->
+            <section class="pay-option" aria-labelledby="opt-card">
+                <h2 id="opt-card"><span aria-hidden="true">💳</span> Cartão de crédito / débito</h2>
+                <p>Você será levado ao checkout do nosso provedor de pagamentos certificado, onde o cartão é informado com segurança. Nós não temos acesso aos dados do seu cartão.</p>
+                <!-- TODO: substitua o href pelo link do seu checkout (Mercado Pago, Stripe, PagSeguro, etc.) -->
+                <a class="pay-btn" id="checkoutLink" href="#" target="_blank" rel="noopener noreferrer">Ir para o checkout seguro →</a>
+            </section>
+
+            <!-- Opção 3: Falar no WhatsApp -->
+            <section class="pay-option" aria-labelledby="opt-wa">
+                <h2 id="opt-wa"><span aria-hidden="true">💬</span> Prefere ajuda?</h2>
+                <p>Fale com a gente no WhatsApp e finalizamos sua assinatura juntos.</p>
+                <a class="pay-btn pay-btn-wa" id="waHelp" href="#" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+            </section>
+
+            <p class="pay-fineprint">
+                Ao continuar, você concorda com os
+                <a href="termos-de-uso.html">Termos de Uso</a> e com a
+                <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <nav class="footer-legal" aria-label="Links legais">
+                <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                <span aria-hidden="true">·</span>
+                <a href="termos-de-uso.html">Termos de Uso</a>
+            </nav>
+            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM</div>
+        </div>
+    </footer>
+
+    <script src="pagamento.js" defer></script>
+</body>
+</html>
