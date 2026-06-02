@@ -1,0 +1,90 @@
+name: CI & Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ----------------------------------------------------------------
+  # CI: lint de HTML + testes E2E (fonte e build minificado)
+  # ----------------------------------------------------------------
+  test:
+    name: Lint & Testes E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar navegador do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Validar HTML
+        run: npm run lint:html
+
+      - name: Testes E2E (fonte)
+        run: npm test
+
+      - name: Build de produção
+        run: npm run build
+
+      - name: Testes E2E (dist minificado)
+        run: npm run test:dist
+
+  # ----------------------------------------------------------------
+  # Deploy: publica a pasta dist/ no GitHub Pages (só na main, se o CI passar)
+  # ----------------------------------------------------------------
+  deploy:
+    name: Deploy GitHub Pages
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build de produção
+        run: npm run build
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir artefato (dist/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Publicar no Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
