@@ -83,7 +83,11 @@ test.describe('Dados de contato reais', () => {
       expect(html).not.toMatch(/(contato|privacidade|security)@cupomtefe/);
 
       await page.goto('/' + pagina);
-      await expect(page.locator('.footer-copy')).toContainText('CPF 010.701.842-09');
+      // identificação exigida pelo Decreto 7.962/2013 (nome, CPF e endereço físico)
+      const copy = page.locator('.footer-copy');
+      await expect(copy).toContainText('Melkyzedek Lopes Sandes');
+      await expect(copy).toContainText('CPF 010.701.842-09');
+      await expect(copy).toContainText('ET Emmade, 300 – Tefé/AM');
       const wa = page.locator('a[href*="wa.me"]');
       for (let i = 0; i < await wa.count(); i++) {
         await expect(wa.nth(i)).toHaveAttribute('href', /^https:\/\/wa\.me\/5597999038833(\?text=|$)/);

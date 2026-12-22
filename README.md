@@ -212,16 +212,16 @@ de cada `<img>` no `index.html`.
 
 - WhatsApp **(97) 99903-8833** (`5597999038833` nos links), e-mail **iwakatech@gmail.com** (contato,
   privacidade/DPO e segurança).
-- Identificação por **CPF 010.701.842-09** (pessoa física, permitido pelo Decreto 7.962/2013, art. 2º)
-  no rodapé de todas as páginas, na Política de Privacidade e nos Termos. Quando abrir um CNPJ (MEI),
-  troque nesses lugares.
+- Identificação exigida pelo Decreto 7.962/2013, art. 2º (nome, CPF ou CNPJ e endereço físico):
+  **Melkyzedek Lopes Sandes**, **CPF 010.701.842-09**, **ET Emmade, 300 – Tefé/AM** — no rodapé de
+  todas as páginas, na Política de Privacidade, nos Termos e no `address` dos dados estruturados do
+  `index.html`. Quando abrir um CNPJ (MEI), troque nesses lugares (`tests/cta.spec.js` confere o rodapé).
 
 ## ⚠️ Pendências (procure por `TODO`)
 
 | Onde | O quê |
 |---|---|
 | `pagamento.js` → `CHECKOUT_URLS` | Link do checkout do seu provedor (Mercado Pago/Stripe/PagSeguro) por plano |
-| Rodapé, Política e Termos | **Nome completo** do responsável e **endereço físico** (Decreto 7.962/2013, art. 2º) |
 | `index.html` footer | Perfis sociais (Instagram) reais |
 | Todos os arquivos | Trocar o domínio `cupomtefe.com.br` se for outro |
 | Adicionar `og-image.png` (1200×630) | Imagem de compartilhamento social |

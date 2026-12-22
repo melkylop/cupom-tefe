@@ -1614,6 +1614,8 @@ footer[tabindex="-1"]:focus { outline: none; }
     font-size: 14px;
     /* sem opacidade: o creme apagado sobre o vermelho ficava com contraste 2,5:1 */
 }
+/* nome, CPF e endereço nunca se partem ao meio no celular */
+.footer-copy span { white-space: nowrap; }
 
 /* ============================================
    Responsivo

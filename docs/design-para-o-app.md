@@ -330,7 +330,8 @@ direita com fade em 0,6 s.
 Fundo `red`, borda superior 5 px `ink`, textos `cream`. Planeta no topo, frase em Bagel 22–38:
 "TENTAMOS LANÇAR ISSO NA LUA. MAS A NASA NEGOU. POR ENQUANTO, FICA SÓ EM TEFÉ!". Links em Bagel 16–18
 `cream`; WhatsApp como pílula verde; links legais em Inter 14 600; linha final em Inter 14 500:
-"© 2026 Cupom Tefé · feito em Tefé/AM · CPF 010.701.842-09".
+"© 2026 Cupom Tefé · feito em Tefé/AM" e, na linha de baixo, "Melkyzedek Lopes Sandes · CPF
+010.701.842-09 · ET Emmade, 300 – Tefé/AM" (identificação exigida por lei; mostre também no app).
 
 ---
 
@@ -436,7 +437,9 @@ semana." / botão "QUERO SER PARCEIRO".
   Mensagens prontas do site: "Olá! Quero assinar o {plano} ({preço}/mês). Pode me ajudar a
   finalizar?" e "Olá! Acabei de pagar o {plano} via Pix. Segue o comprovante:".
 - E-mail: **iwakatech@gmail.com** (contato, privacidade e segurança).
-- Identificação: Cupom Tefé, pessoa física, **CPF 010.701.842-09**, Tefé/AM.
+- Identificação (Decreto 7.962/2013): Cupom Tefé, nome comercial de **Melkyzedek Lopes Sandes**,
+  pessoa física, **CPF 010.701.842-09**, endereço **ET Emmade, 300 – Tefé/AM**. Mostre no app
+  (tela Sobre/Contato e tela de pagamento).
 - Política de Privacidade e Termos de Uso: páginas `politica-de-privacidade.html` e
   `termos-de-uso.html` do site — o app deve linkar para elas.
 
