@@ -972,6 +972,44 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     letter-spacing: 0.01em;
 }
 
+/* selo do cafezinho no Brocado: "R$ 1,33 por dia, mais barato que um cafezinho!" */
+.plan-featured .plan-card-head { position: relative; }
+.plan-coffee {
+    position: absolute;
+    top: 14px;
+    right: -8px;
+    width: 146px;
+    padding: 7px 10px 8px;
+    background: #6B3E26;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    text-align: center;
+    transform: rotate(4deg);
+}
+.plan-coffee b {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--yellow);
+    white-space: nowrap;
+}
+.plan-coffee-cup {
+    position: absolute;
+    top: -15px;
+    right: -11px;
+    font-size: 24px;
+    line-height: 1;
+    transform: rotate(14deg);
+}
+
 .plan-card-price {
     display: flex;
     align-items: baseline;
@@ -1504,6 +1542,8 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     .plan-card-price strong { font-size: 46px; }
     .plan-featured { transform: none; }
     .plan-featured:hover { transform: translate(-4px, -4px); }
+    .plan-coffee { width: 138px; padding: 6px 8px 7px; font-size: 10.5px; }
+    .plan-coffee b { font-size: 13.5px; }
 
     .partner-grid { grid-template-columns: repeat(3, 1fr); }
 
@@ -1633,6 +1673,9 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     .plan-deal .plan-deal-vs { font-size: 15px; }
     .plan-deal-stat b { display: inline; font-size: 17px; }
     .plan-annual { font-size: 12px; }
+    .plan-coffee { position: static; width: auto; margin-top: 8px; transform: rotate(-1.5deg); }
+    .plan-coffee b { display: inline; font-size: 13px; white-space: normal; }
+    .plan-coffee-cup { position: static; display: inline; margin-right: 4px; font-size: 15px; transform: none; }
     .plan-luxe li { font-size: 13px; }
     .featured-tag,
     .luxe-tag { font-size: 12px; padding: 5px 14px; }

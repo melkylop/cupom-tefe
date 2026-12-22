@@ -25,8 +25,8 @@
     const PLANS = {
         fastio:          { name: 'Plano Fastio',        price: 'R$\u00a029,90',  unit: '/mês', period: MONTHLY, badge: 'Nível 01' },
         brocado:         { name: 'Plano Brocado',       price: 'R$\u00a039,90',  unit: '/mês', period: MONTHLY, badge: 'Nível 02' },
-        'brocado-anual': { name: 'Plano Brocado anual', price: 'R$\u00a0399,00', unit: '/ano',
-                           period: '/ano · pagamento único · 2 meses grátis', badge: 'Nível 02 · anual' },
+        'brocado-anual': { name: 'Plano Brocado anual', price: 'R$\u00a0438,90', unit: '/ano',
+                           period: '/ano · pagamento único · 1 mês grátis', badge: 'Nível 02 · anual' },
         larica:          { name: 'Plano Larica total',  price: 'R$\u00a099,00',  unit: '/mês', period: MONTHLY, badge: 'Nível 03 · VIP' }
     };
     // links antigos (antes dos nomes Fastio / Brocado / Larica total) continuam funcionando

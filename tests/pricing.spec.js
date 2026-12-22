@@ -42,11 +42,44 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(page.locator('.plan-card').nth(1)).toContainText('10 cupons');
   });
 
-  test('o Brocado mostra o preço por dia (R$ 39,90 ÷ 30)', async ({ page }) => {
+  test('o Brocado destaca o preço por dia (R$ 39,90 ÷ 30): mais barato que um cafezinho', async ({ page }) => {
     await page.goto('/index.html');
     const perDay = (39.9 / 30).toFixed(2).replace('.', ',');
-    await expect(page.locator('.plan-featured .plan-day')).toHaveText(`· R$ ${perDay} por dia`);
+    const coffee = page.locator('.plan-featured .plan-coffee');
+    await expect(coffee.locator('.plan-day')).toHaveText(`R$ ${perDay} por dia`);
+    await expect(coffee).toContainText('mais barato que um cafezinho!');
     await expect(page.locator('.plan-featured .featured-tag')).toHaveText('Mais escolhido');
+  });
+
+  test('o selo do cafezinho não cobre o nome, o preço nem o selo "Mais escolhido"', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // sem animação de entrada
+    for (const [w, h] of [[1366, 605], [1024, 768], [768, 1024], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/index.html');
+      await page.evaluate(() => document.fonts.ready);
+      const hits = await page.locator('.plan-featured').evaluate((card) => {
+        const hit = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+        // mede sem as inclinações (do card, do selo e da etiqueta) e sem a xícara decorativa
+        // (sem transição/animação: a troca de transform vale na hora da medição)
+        const coffee = card.querySelector('.plan-coffee');
+        const tag = card.querySelector('.featured-tag');
+        for (const [el, t] of [[card, 'none'], [coffee, 'none'], [tag, 'translateX(-50%)']]) {
+          el.style.transition = 'none';
+          el.style.animation = 'none';
+          el.style.transform = t;
+        }
+        card.querySelector('.plan-coffee-cup').style.display = 'none';
+        const r = document.createRange();
+        r.selectNodeContents(card.querySelector('h3'));
+        const cb = coffee.getBoundingClientRect();
+        return [
+          hit(cb, r.getBoundingClientRect()),
+          hit(cb, card.querySelector('.plan-card-price em').getBoundingClientRect()),
+          hit(cb, tag.getBoundingClientRect()),
+        ];
+      });
+      expect(hits, `${w}×${h}`).toEqual([false, false, false]);
+    }
   });
 
   test('preço por cupom confere com preço ÷ cupons', async ({ page }) => {
@@ -68,7 +101,7 @@ test.describe('Planos — preços e âncoras', () => {
     const deal = page.locator('.plan-featured .plan-deal');
     await expect(deal.locator('.plan-deal-vs')).toHaveText('Comparado ao Fastio:');
     await expect(deal.locator('.plan-deal-stat')).toHaveText([
-      `+R$ ${diff} só ${pricePct}% a mais`,
+      `+R$ ${diff} ${pricePct}% a mais`,
       `+${couponPct}% de cupons`,
       `−${perCoupon}% em cada cupom`,
     ]);
@@ -113,16 +146,18 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(luxe.getByRole('link', { name: 'QUERO SER VIP' })).toHaveAttribute('href', 'pagamento.html?plano=larica');
   });
 
-  test('o Brocado anual sai por R$ 399 (2 meses grátis) e abre o pagamento certo', async ({ page }) => {
+  test('o Brocado anual sai por R$ 438,90 (1 mês grátis) e abre o pagamento certo', async ({ page }) => {
     await page.goto('/index.html');
-    expect(Math.round((39.9 * 12 - 399) * 100)).toBe(Math.round(2 * 39.9 * 100)); // 2 mensalidades
+    expect(Math.round(39.9 * 11 * 100)).toBe(43890); // 11 mensalidades = 12 meses com 1 grátis
     const annual = page.locator('.plan-featured .plan-annual');
-    await expect(annual).toHaveText('ou R$ 399 por ano: 2 meses grátis →');
+    await expect(annual).toHaveText('ou R$ 438,90 por ano: 1 mês grátis →');
     await annual.click();
     await expect(page).toHaveURL(/pagamento\.html\?plano=brocado-anual$/);
     await expect(page.locator('#payPlanName')).toHaveText('Plano Brocado anual');
-    await expect(page.locator('#payPrice')).toHaveText('R$ 399,00');
-    await expect(page.locator('#payPeriod')).toHaveText('/ano · pagamento único · 2 meses grátis');
+    await expect(page.locator('#payPrice')).toHaveText('R$ 438,90');
+    await expect(page.locator('#payPeriod')).toHaveText('/ano · pagamento único · 1 mês grátis');
+    await page.goto('/termos-de-uso.html');
+    await expect(page.locator('main')).toContainText('custa R$ 438,90 em pagamento único');
   });
 
   test('links antigos (?plano=experiente etc.) continuam funcionando', async ({ page }) => {
@@ -140,7 +175,7 @@ test.describe('Planos — preços e âncoras', () => {
     expect(byName).toEqual({
       'Plano Fastio': '29.90',
       'Plano Brocado': '39.90',
-      'Plano Brocado anual': '399.00',
+      'Plano Brocado anual': '438.90',
       'Plano Larica total': '99.00',
     });
 

@@ -155,8 +155,8 @@ de cada `<img>` no `index.html`.
 | Plano (link de pagamento) | Preço | Momento de uso (selo amarelo) | Economia mostrada |
 |---|---|---|---|
 | **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 7,48 por cupom) | 1 date em dobro por semana | até R$ 80/mês* (4 cupons × R$ 20) |
-| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês (= R$ 3,99 por cupom · R$ 1,33 por dia) | Todo fim de semana em dobro | até R$ 200/mês* (10 cupons × R$ 20) |
-| **Brocado anual** (`?plano=brocado-anual`) | R$ 399 por ano, pagamento único (= 2 meses grátis) | — | — |
+| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês (= R$ 3,99 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!") | Todo fim de semana em dobro | até R$ 200/mês* (10 cupons × R$ 20) |
+| **Brocado anual** (`?plano=brocado-anual`) | R$ 438,90 por ano, pagamento único (11 × R$ 39,90 = 1 mês grátis) | — | — |
 | **Larica total** — *VIP* (`?plano=larica`) | R$ 99/mês (preço redondo de luxo) — o **único com cupons ilimitados** (uso justo\*\*) | Todo dia em dobro | sem limite |
 
 \*Nota abaixo dos cards: "Economia estimada com o item grátis de até R$ 20. O valor varia conforme o parceiro."
@@ -165,8 +165,9 @@ de cada `<img>` no `index.html`.
 
 - **Por que assim:** o Larica total a R$ 99 é a âncora alta (o Brocado parece barato perto dele); o
   Fastio a R$ 7,48 por cupom é a "isca" que empurra para o Brocado (R$ 3,99 por cupom, com marca-texto).
-  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (só 33% a mais), +150% de cupons e −47%
-  em cada cupom**. O preço por dia e o "momento de uso" trocam "cupons" por algo concreto; a economia
+  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (33% a mais), +150% de cupons e −47%
+  em cada cupom**. O selo marrom ao lado do nome destaca "R$ 1,33 por dia, mais barato que um
+  cafezinho!". O preço por dia e o "momento de uso" trocam "cupons" por algo concreto; a economia
   em R$ compara o preço com o que a pessoa ganha.
 - **Destaque do Brocado:** no computador (acima de 1100 px) o card fica 4% maior, inclinado e na frente;
   no celular (até 720 px) ele aparece **primeiro**.
@@ -237,7 +238,7 @@ seguem sendo a fonte editável). Reduz ~31% **antes** do gzip/brotli do servidor
 ```bash
 npm run build               # gera ./dist minificado
 npm run serve:dist          # serve o dist em http://localhost:8080
-npm run verify:build        # build + roda os 98 testes contra o dist (garante que não quebrou)
+npm run verify:build        # build + roda os 99 testes contra o dist (garante que não quebrou)
 ```
 
 **Publique o conteúdo da pasta `dist/`** (e não os fontes). Os arquivos de cabeçalho
