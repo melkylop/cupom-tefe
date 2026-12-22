@@ -161,23 +161,24 @@ de cada `<img>` no `index.html`.
 
 | Plano (link de pagamento) | Preço | Cupons | Momento de uso (selo amarelo) | Economia mostrada |
 |---|---|---|---|---|
-| **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 9,97 por cupom) | 3 cupons liberados | — | até R$ 210/mês* (3 × R$ 70) |
-| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês, **preço de fundador** (normal ~~R$ 69,90~~) · = R$ 7,98 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!" | 5 cupons liberados | Todo fim de semana em dobro | até R$ 350/mês* (5 × R$ 70) |
+| **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 9,97 por cupom) | 3 cupons liberados | — | até R$ 210/mês (3 × R$ 70) |
+| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês, **preço de fundador** (normal ~~R$ 69,90~~) · = R$ 7,98 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!" | 5 cupons liberados | Todo fim de semana em dobro | até R$ 350/mês (5 × R$ 70) |
 | **Brocado anual** (`?plano=brocado-anual`) | R$ 438,90 por ano, pagamento único (valor de 11 mensalidades, 12 meses de acesso; o card **não** anuncia "mês grátis") | — | — | — |
-| **Larica total** — *VIP* (`?plano=larica`) | R$ 99,90/mês, **preço de fundador** (normal ~~R$ 149,90~~) | acesso total, cupons ilimitados (uso justo\*\*) | Todo dia em dobro | sem limite |
+| **Larica total** — *VIP* (`?plano=larica`) | R$ 99,90/mês, **preço de fundador** (normal ~~R$ 149,90~~) | acesso total, cupons ilimitados (uso justo\*) | Todos os parceiros em dobro | sem limite |
 
-\*Nota abaixo dos cards: "Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de
-R$ 55). O valor varia conforme o parceiro." A conta é **cupons × R$ 70** (o item grátis mais caro). Se
-os preços dos parceiros mudarem, refaça a conta nos cards e na nota (CDC, art. 37: propaganda enganosa).
+**Economia "até R$ X":** a conta é **cupons × R$ 70** (o item grátis mais caro; a média nos parceiros é
+de R$ 55). O site não mostra mais a nota "Economia estimada" (nenhuma lei exige), mas o valor precisa
+ser verdadeiro: guarde os cardápios/acordos que mostram itens de R$ 70 (CDC, art. 36, parágrafo único).
+Se os preços dos parceiros mudarem, refaça a conta nos cards (CDC, art. 37: propaganda enganosa).
 
-Na mesma nota: "Os cupons do Fastio e do Brocado são liberados todo início de mês e não acumulam." No
-início de cada mês o saldo é zerado (também na pergunta "Os cupons acumulam?" e nos Termos, seção 5).
+Nota abaixo dos cards (letra de 11 px): "Os cupons do Fastio e do Brocado são liberados todo mês e zeram ao completar 30 dias: os que sobrarem não acumulam." O ciclo é de 30
+dias (também na pergunta "Os cupons acumulam?" e nos Termos, seção 5).
 
 **Preço de fundador:** nos cards do Brocado e do Larica total, um selo "Preço de fundador" e o preço
 normal riscado (`.plan-founder`, abaixo do preço). Os Termos de Uso (seção 3) dizem o mesmo. O preço
 riscado só é honesto se ele for mesmo cobrado depois da fase de fundador.
 
-\*\*"Uso justo: até 1 cupom por parceiro por dia" (também nos Termos de Uso, seção 5).
+\*"Uso justo: até 1 cupom por parceiro por mês" (na mesma nota e nos Termos de Uso, seção 5).
 
 - **Por que assim:** o Larica total a R$ 99,90 é a âncora alta (o Brocado parece barato perto dele); o
   Fastio a R$ 9,97 por cupom é a "isca" que empurra para o Brocado (R$ 7,98 por cupom, com marca-texto).
@@ -187,9 +188,11 @@ riscado só é honesto se ele for mesmo cobrado depois da fase de fundador.
   em R$ compara o preço com o que a pessoa ganha.
 - **Destaque do Brocado:** no computador (acima de 1100 px) o card fica 4% maior, inclinado e na frente;
   no celular (até 720 px) ele aparece **primeiro**.
+- **Chip do Larica total:** "Todos os parceiros em dobro" (antes era "Todo dia em dobro", que só seria verdade
+  com 30 parceiros ou mais, por causa do uso justo de 1 cupom por parceiro por mês).
 - **Card de luxo (Larica total):** fundo preto com dourado (`.plan-luxe`), selo "Pra quem quer esbanjar",
   preço com brilho dourado (some com "reduzir movimento") e botão "QUERO SER VIP". Benefícios extras:
-  selo VIP dourado no app, presente no mês do aniversário, combos e brindes exclusivos, convites para
+  selo VIP dourado no app, combos e brindes exclusivos, convites para
   degustações e lançamentos. **Só publique benefícios já combinados com os parceiros** (CDC, art. 30:
   o que o anúncio promete vira obrigação).
 - **Plano anual:** regras nos Termos de Uso (seções 3 e 4): 7 dias para desistir com reembolso integral
@@ -220,7 +223,8 @@ riscado só é honesto se ele for mesmo cobrado depois da fase de fundador.
 ## 📇 Dados do responsável
 
 - WhatsApp **(97) 99903-8833** (`5597999038833` nos links), e-mail **iwakatech@gmail.com** (contato,
-  privacidade/DPO e segurança).
+  privacidade/DPO e segurança). O e-mail fica nos Termos, na Política de Privacidade e nos dados
+  estruturados, mas **não** no rodapé: lá o contato é só pelo WhatsApp (e o Instagram).
 - Identificação exigida pelo Decreto 7.962/2013, art. 2º (nome, CPF ou CNPJ e endereço físico):
   **Melkyzedek Lopes Sandes**, **CPF 010.701.842-09**, **ET Emmade, 300 – Tefé/AM** — no rodapé de
   todas as páginas, na Política de Privacidade, nos Termos e no `address` dos dados estruturados do

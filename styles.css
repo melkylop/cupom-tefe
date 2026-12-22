@@ -1377,8 +1377,9 @@ footer[tabindex="-1"]:focus { outline: none; }
 .plan-footnote {
     text-align: center;
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 11px; /* letra pequena, mas legível no celular */
     font-weight: 500;
+    line-height: 1.45;
     color: var(--ink);
 }
 
