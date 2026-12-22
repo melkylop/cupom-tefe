@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 // Preços e âncoras de preço dos planos (Fastio · Brocado · Larica total)
 const PLANS = [
-  { name: 'FASTIO', price: '29,90', moment: null, save: /até R\$\s210 por mês\*/ },
-  { name: 'BROCADO', price: '39,90', moment: 'Todo fim de semana em dobro', save: /até R\$\s350 por mês\*/ },
-  { name: 'LARICA TOTAL', price: '99,90', moment: 'Todo dia em dobro', save: /sem limite/ },
+  { name: 'FASTIO', price: '29,90', moment: null, save: /^Economize até R\$\s210 por mês$/ },
+  { name: 'BROCADO', price: '39,90', moment: 'Todo fim de semana em dobro', save: /^Economize até R\$\s350 por mês$/ },
+  { name: 'LARICA TOTAL', price: '99,90', moment: 'Todos os parceiros em dobro', save: /sem limite/ },
 ];
 
 test.describe('Planos — preços e âncoras', () => {
@@ -29,10 +29,14 @@ test.describe('Planos — preços e âncoras', () => {
     const cards = page.locator('.plan-card');
     await expect(cards.nth(0)).not.toContainText(/ilimitad/i);
     await expect(cards.nth(1)).not.toContainText(/ilimitad/i);
-    await expect(cards.nth(2)).toContainText('Cupons ilimitados**');
-    await expect(page.locator('.plan-footnote')).toContainText('**Uso justo: até 1 cupom por parceiro por dia.');
+    await expect(cards.nth(2).locator('li', { hasText: 'ilimitados' })).toHaveText('✦ Cupons ilimitados*');
+    const note = page.locator('.plan-footnote');
+    await expect(note).toContainText('*Uso justo: até 1 cupom por parceiro por mês.');
+    await expect(note).not.toContainText('**');
+    await expect(page.locator('main')).not.toContainText('por parceiro por dia');
     await page.goto('/termos-de-uso.html');
-    await expect(page.locator('main')).toContainText('até 1 cupom por parceiro por dia');
+    await expect(page.locator('main')).toContainText('até 1 cupom por parceiro por mês');
+    await expect(page.locator('main')).not.toContainText('por parceiro por dia');
   });
 
   test('cupons liberados por plano, sem "1 + 1" nos cards', async ({ page }) => {
@@ -45,11 +49,13 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(cards.nth(0)).not.toContainText(/lanchonete|date/i);
   });
 
-  test('a economia "até R$ X" bate com a nota (item grátis de até R$ 70)', async ({ page }) => {
+  test('a economia "até R$ X" é cupons × R$ 70, sem nota de "economia estimada"', async ({ page }) => {
     await page.goto('/index.html');
     const note = page.locator('.plan-footnote');
-    await expect(note).toContainText('*Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de R$ 55).');
-    // cupons × R$ 70: Fastio 3 × 70 = 210 · Brocado 5 × 70 = 350
+    await expect(note).not.toContainText(/economia estimada|R\$\s*70|R\$\s*55/i);
+    // a nota é letra pequena (11 px)
+    expect(await note.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeLessThanOrEqual(11);
+    // cupons × R$ 70 (item grátis mais caro): Fastio 3 × 70 = 210 · Brocado 5 × 70 = 350
     const cards = page.locator('.plan-card');
     for (const [i, coupons] of [[0, 3], [1, 5]]) {
       await expect(cards.nth(i)).toContainText(`${coupons} cupons liberados`);
@@ -57,17 +63,20 @@ test.describe('Planos — preços e âncoras', () => {
     }
   });
 
-  test('os cupons não acumulam: zeram todo início de mês (cards, FAQ e Termos)', async ({ page }) => {
+  test('os cupons não acumulam: zeram ao completar 30 dias (cards, FAQ e Termos)', async ({ page }) => {
     await page.goto('/index.html');
-    await expect(page.locator('.plan-footnote')).toContainText('liberados todo início de mês e não acumulam');
+    await expect(page.locator('.plan-footnote'))
+      .toContainText('são liberados todo mês e zeram ao completar 30 dias: os que sobrarem não acumulam.');
     const faq = page.locator('.faq details', { hasText: 'Os cupons acumulam?' });
-    await expect(faq).toContainText('Todo início de mês o saldo de cupons é zerado');
+    await expect(faq).toContainText('o saldo zera assim que se completam 30 dias');
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     const qa = ld.map((t) => JSON.parse(t)).flatMap((d) => d.mainEntity || [])
       .find((q) => q.name === 'Os cupons acumulam?');
-    expect(qa.acceptedAnswer.text).toContain('Todo início de mês o saldo de cupons é zerado');
+    expect(qa.acceptedAnswer.text).toContain('o saldo zera assim que se completam 30 dias');
+    await expect(page.locator('main')).not.toContainText(/in[íi]cio de m[êe]s/i);
     await page.goto('/termos-de-uso.html');
-    await expect(page.locator('main')).toContainText('todo início de mês o saldo é zerado');
+    await expect(page.locator('main')).toContainText('o saldo é zerado assim que se completam 30 dias');
+    await expect(page.locator('main')).not.toContainText(/in[íi]cio de m[êe]s/i);
   });
 
   test('Brocado e Larica total mostram o preço de fundador e o preço normal riscado', async ({ page }) => {
@@ -181,11 +190,12 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(luxe).toHaveClass(/plan-luxe/);
     await expect(luxe.locator('.luxe-tag')).toHaveText('Pra quem quer esbanjar');
     await expect(luxe.locator('.plan-card-price')).toContainText(/R\$\s*99,90\s*\/mês/);
-    await expect(luxe.locator('li')).toHaveCount(8);
-    for (const perk of ['Selo VIP dourado no app', 'Presente no mês do seu aniversário',
+    await expect(luxe.locator('li')).toHaveCount(7);
+    for (const perk of ['Selo VIP dourado no app',
       'Combos e brindes exclusivos', 'Convites para degustações e lançamentos']) {
       await expect(luxe).toContainText(perk);
     }
+    await expect(page.locator('main')).not.toContainText(/anivers[áa]rio/i); // benefício retirado
     await expect(luxe.getByRole('link', { name: 'QUERO SER VIP' })).toHaveAttribute('href', 'pagamento.html?plano=larica');
   });
 

@@ -247,7 +247,7 @@ marcadores de lista), **→** (setas em links), **×** (selo "2×"). Confira se 
    "PREÇO DE FUNDADOR" + "preço normal ~~R$ 69,90~~".
 5. *(Brocado e Larica total)* **Chip do momento** — pílula `yellow`, borda 3 px, Bagel 15, sombra
    `2 2 0`, inclinada −1,5°: "Todo fim de semana em dobro". O Fastio **não** tem chip.
-6. **Economia** — Inter 15 600 com o valor em Bagel 20 `red-deep`: "Economize até **R$ 350** por mês*".
+6. **Economia** — Inter 15 600 com o valor em Bagel 20 `red-deep`: "Economize até **R$ 350** por mês".
 7. *(só Brocado)* **Caixa "Comparado ao Fastio"** (5.6).
 8. **Benefícios** — lista sem marcadores nativos, cada item começa com "✦ ", Inter 15 500.
 9. **Botão** (5.1) e, no Brocado, o link do anual logo abaixo: "ou **R$ 438,90 por ano** →"
@@ -379,8 +379,8 @@ sempre em cards `cream`/`white` com borda e sombra dura.
 | Preço | R$ 29,90/mês | R$ 39,90/mês | R$ 99,90/mês |
 | Preço de fundador | — | sim · normal ~~R$ 69,90~~ | sim · normal ~~R$ 149,90~~ |
 | Por cupom | = R$ 9,97 por cupom | = R$ 7,98 por cupom (marca-texto) | — |
-| Momento | — (sem chip) | Todo fim de semana em dobro | Todo dia em dobro |
-| Economia | Economize até R$ 210 por mês* | Economize até R$ 350 por mês* | Economia sem limite |
+| Momento | — (sem chip) | Todo fim de semana em dobro | Todos os parceiros em dobro |
+| Economia | Economize até R$ 210 por mês | Economize até R$ 350 por mês | Economia sem limite |
 | Botão | QUERO ESSE | QUERO ESSE | QUERO SER VIP |
 
 Benefícios:
@@ -391,17 +391,17 @@ Benefícios:
 - **Brocado anual:** R$ 438,90 por ano (valor de 11 mensalidades, 12 meses de acesso), pagamento
   único; desistência em até 7 dias
   com reembolso integral; renovação só com confirmação do cliente.
-- **Larica total:** ✦ Acesso total · ✦ Cupons ilimitados** · ✦ Ofertas semanais e acesso
-  antecipado · ✦ Atendimento VIP prioritário no WhatsApp · ✦ Selo VIP dourado no app · ✦ Presente no
-  mês do seu aniversário · ✦ Combos e brindes exclusivos · ✦ Convites para degustações e lançamentos
+- **Larica total:** ✦ Acesso total · ✦ Cupons ilimitados* · ✦ Ofertas semanais e acesso
+  antecipado · ✦ Atendimento VIP prioritário no WhatsApp · ✦ Selo VIP dourado no app · ✦ Combos
+  e brindes exclusivos · ✦ Convites para degustações e lançamentos
 
 Notas (abaixo dos cards):
 
 - "Planos mensais sem multa · cancele quando quiser · Brocado também no anual" (Caveat 22).
-- "*Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de R$ 55). O valor varia
-  conforme o parceiro." (conta: cupons × R$ 70)
-- "Os cupons do Fastio e do Brocado são liberados todo início de mês e não acumulam."
-- "**Uso justo: até 1 cupom por parceiro por dia."
+- Nota em letra pequena (Inter 11 px 500, centralizada), em duas linhas:
+  "Os cupons do Fastio e do Brocado são liberados todo mês e zeram ao completar 30 dias: os que sobrarem não acumulam."
+  "*Uso justo: até 1 cupom por parceiro por mês."
+- **Não** há nota de "economia estimada": a economia é cupons × R$ 70 (o item grátis mais caro).
 
 Regras de texto já decididas pelo dono:
 
@@ -409,8 +409,10 @@ Regras de texto já decididas pelo dono:
 - Os cards **não** usam "1 + 1"; os cupons aparecem como "N cupons liberados".
 - O anual custa o valor de **11** mensalidades (R$ 438,90) e dá 12 meses, mas **não** escreva
   "mês grátis" no card.
-- Os cupons **não acumulam**: todo início de mês o saldo é zerado e o plano libera os cupons do novo
-  mês. No app, mostre o saldo do mês e a data em que ele zera.
+- Os cupons **não acumulam**: são liberados todo mês e o saldo zera assim que se completam 30 dias,
+  quando o plano libera os cupons do novo período. No app, mostre o saldo e a data em que ele zera.
+- Uso justo do Larica total: até 1 cupom por parceiro por mês. Por isso o chip dele é
+  "Todos os parceiros em dobro", e não "Todo dia em dobro".
 - Brocado e Larica total mostram o **preço de fundador** com o preço normal riscado (5.15).
 - "Mais escolhido" só pode aparecer enquanto for verdade (Código de Defesa do Consumidor).
 - O preço precisa ser **igual em todo lugar** (cards, pagamento, Termos, Pix).
@@ -451,8 +453,9 @@ semana." / botão "QUERO SER PARCEIRO".
   segundos. No Brocado anual, você pode desistir em até 7 dias com reembolso integral.
 - **Em quais bairros funciona?** Cupom Tefé atende toda a cidade de Tefé/AM. Nossos parceiros estão
   nos principais bairros, e novos chegam toda semana.
-- **Os cupons acumulam?** Não. Todo início de mês o saldo de cupons é zerado e o seu plano libera os
-  cupons do novo mês. Os que sobrarem não passam para o mês seguinte — aproveite enquanto vale.
+- **Os cupons acumulam?** Não. Os cupons são liberados todo mês e o saldo zera assim que se completam
+  30 dias; aí o seu plano libera os cupons do novo período. Os que sobrarem não passam para o período
+  seguinte — aproveite enquanto vale.
 - **Quais formas de pagamento?** Cartão de crédito, débito recorrente e Pix automático. Tudo com
   criptografia.
 
@@ -461,7 +464,8 @@ semana." / botão "QUERO SER PARCEIRO".
 - WhatsApp: **(97) 99903-8833** → link `https://wa.me/5597999038833?text=<mensagem codificada>`.
   Mensagens prontas do site: "Olá! Quero assinar o {plano} ({preço}/mês). Pode me ajudar a
   finalizar?" e "Olá! Acabei de pagar o {plano} via Pix. Segue o comprovante:".
-- E-mail: **iwakatech@gmail.com** (contato, privacidade e segurança).
+- E-mail: **iwakatech@gmail.com** (contato, privacidade e segurança). No site ele aparece nos Termos e
+  na Política de Privacidade, mas **não** no rodapé, onde o contato é só pelo WhatsApp.
 - Identificação (Decreto 7.962/2013): Cupom Tefé, nome comercial de **Melkyzedek Lopes Sandes**,
   pessoa física, **CPF 010.701.842-09**, endereço **ET Emmade, 300 – Tefé/AM**. Mostre no app
   (tela Sobre/Contato e tela de pagamento).

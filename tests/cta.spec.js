@@ -76,7 +76,7 @@ test.describe('Página de pagamento', () => {
 
 test.describe('Dados de contato reais', () => {
   for (const pagina of ['index.html', 'pagamento.html', 'politica-de-privacidade.html', 'termos-de-uso.html']) {
-    test(`${pagina}: sem número, CNPJ ou e-mail provisório; WhatsApp, e-mail e CPF certos`, async ({ page, request }) => {
+    test(`${pagina}: sem número, CNPJ ou e-mail provisório; WhatsApp, e-mail e CPF certos; rodapé sem e-mail`, async ({ page, request }) => {
       const html = await (await request.get('/' + pagina)).text();
       expect(html).not.toContain('559700000000');
       expect(html).not.toContain('00.000.000/0001-00');
@@ -96,6 +96,19 @@ test.describe('Dados de contato reais', () => {
       for (let i = 0; i < await mail.count(); i++) {
         await expect(mail.nth(i)).toHaveAttribute('href', 'mailto:iwakatech@gmail.com');
       }
+      // no rodapé o contato é só pelo WhatsApp: sem botão de e-mail
+      await expect(page.locator('footer a[href^="mailto:"]')).toHaveCount(0);
+      await expect(page.locator('footer')).not.toContainText('@');
     });
   }
+
+  test('o e-mail continua nos Termos, na Política de Privacidade e nos dados estruturados', async ({ page }) => {
+    for (const pagina of ['termos-de-uso.html', 'politica-de-privacidade.html']) {
+      await page.goto('/' + pagina);
+      await expect(page.locator('main a[href="mailto:iwakatech@gmail.com"]').first()).toBeVisible();
+    }
+    await page.goto('/index.html');
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.map((t) => JSON.parse(t)).some((d) => d.email === 'iwakatech@gmail.com')).toBe(true);
+  });
 });
