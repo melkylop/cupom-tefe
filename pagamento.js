@@ -13,21 +13,30 @@
     // TODO: para cada plano, cole o link do checkout do seu provedor (Mercado Pago, Stripe, etc.)
     // Deixe '' para esconder o botão de cartão e usar só Pix/WhatsApp.
     const CHECKOUT_URLS = {
-        iniciante: '',
-        experiente: '',
-        profissional: ''
+        fastio: '',
+        brocado: '',
+        'brocado-anual': '',
+        larica: ''
     };
 
     // Catálogo fixo (whitelist) — o parâmetro da URL nunca é inserido como HTML.
+    // "\u00a0" = espaço que não quebra: no celular o "R$" nunca fica sozinho no fim da linha.
+    const MONTHLY = '/mês · sem fidelidade';
     const PLANS = {
-        iniciante:    { name: 'Explorador Iniciante',    price: 'R$ 29,90', badge: 'Nível 01' },
-        experiente:   { name: 'Explorador Experiente',   price: 'R$ 39,90', badge: 'Nível 02' },
-        profissional: { name: 'Explorador Profissional', price: 'R$ 59,90', badge: 'Nível 03' }
+        fastio:          { name: 'Plano Fastio',        price: 'R$\u00a029,90',  unit: '/mês', period: MONTHLY, badge: 'Nível 01' },
+        brocado:         { name: 'Plano Brocado',       price: 'R$\u00a039,90',  unit: '/mês', period: MONTHLY, badge: 'Nível 02' },
+        'brocado-anual': { name: 'Plano Brocado anual', price: 'R$\u00a0399,00', unit: '/ano',
+                           period: '/ano · pagamento único · 2 meses grátis', badge: 'Nível 02 · anual' },
+        larica:          { name: 'Plano Larica total',  price: 'R$\u00a099,00',  unit: '/mês', period: MONTHLY, badge: 'Nível 03 · VIP' }
     };
+    // links antigos (antes dos nomes Fastio / Brocado / Larica total) continuam funcionando
+    const ALIASES = { iniciante: 'fastio', experiente: 'brocado', profissional: 'larica' };
 
+    const has = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
     const params = new URLSearchParams(window.location.search);
-    const key = params.get('plano');
-    const plan = Object.prototype.hasOwnProperty.call(PLANS, key) ? PLANS[key] : null;
+    const raw = params.get('plano');
+    const key = has(ALIASES, raw) ? ALIASES[raw] : raw;
+    const plan = has(PLANS, key) ? PLANS[key] : null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -35,15 +44,16 @@
     if (plan) {
         if ($('payPlanName')) $('payPlanName').textContent = plan.name;
         if ($('payPrice')) $('payPrice').textContent = plan.price;
+        if ($('payPeriod')) $('payPeriod').textContent = plan.period;
         if ($('payBadge')) $('payBadge').textContent = plan.badge;
         document.title = `Assinar ${plan.name} — Cupom Tefé`;
     } else {
         if ($('payPlanName')) $('payPlanName').textContent = 'sua assinatura';
-        if ($('payPrice')) $('payPrice').textContent = 'a partir de R$ 29,90';
+        if ($('payPrice')) $('payPrice').textContent = 'a partir de R$\u00a029,90';
     }
 
     // Monta as mensagens de WhatsApp
-    const planLabel = plan ? `${plan.name} (${plan.price}/mês)` : 'a assinatura Cupom Tefé';
+    const planLabel = plan ? `${plan.name} (${plan.price}${plan.unit})` : 'a assinatura Cupom Tefé';
     const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
     if ($('waPix')) {

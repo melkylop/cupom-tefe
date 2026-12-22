@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cupom Tefé">
+  <!-- ícone de app (Android/iOS): fundo vermelho sangrado, planeta dentro da área segura -->
+  <rect width="64" height="64" fill="#E83C26"/>
+  <g transform="translate(32 32) scale(0.64) translate(-32 -32)">
+    <g transform="rotate(-20 32 32)">
+      <path d="M3.5,32 A28.5,9.5 0 0 1 60.5,32" fill="none" stroke="#0a0a0a" stroke-width="7"/>
+      <path d="M3.5,32 A28.5,9.5 0 0 1 60.5,32" fill="none" stroke="#FFF6E0" stroke-width="3.2"/>
+      <circle cx="32" cy="32" r="17.5" fill="#FFCC00" stroke="#0a0a0a" stroke-width="4"/>
+      <path d="M21,25 A12.5,12.5 0 0 1 28,18.5" fill="none" stroke="#FFF6E0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M3.5,32 A28.5,9.5 0 0 0 60.5,32" fill="none" stroke="#0a0a0a" stroke-width="7"/>
+      <path d="M3.5,32 A28.5,9.5 0 0 0 60.5,32" fill="none" stroke="#FFF6E0" stroke-width="3.2"/>
+    </g>
+  </g>
+</svg>

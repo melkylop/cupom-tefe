@@ -20,7 +20,7 @@ jobs:
   # ----------------------------------------------------------------
   test:
     name: Lint & Testes E2E
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.60 não instala navegador no ubuntu-latest (26.04)
     steps:
       - uses: actions/checkout@v4
 
@@ -54,7 +54,7 @@ jobs:
     name: Deploy GitHub Pages
     needs: test
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.60 não instala navegador no ubuntu-latest (26.04)
     permissions:
       pages: write
       id-token: write

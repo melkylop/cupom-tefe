@@ -14,13 +14,16 @@
     <title>Finalizar assinatura — Cupom Tefé</title>
     <meta name="description" content="Conclua a assinatura do Cupom Tefé com segurança via Pix ou checkout certificado.">
 
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fx.css">
 </head>
 <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -38,7 +41,7 @@
 
             <span class="pay-plan-badge" id="payBadge">Assinatura</span>
             <h1 class="pay-title">Finalizar: <span id="payPlanName">seu plano</span></h1>
-            <p class="pay-price"><span id="payPrice">R$ —</span> <small>/mês · sem fidelidade</small></p>
+            <p class="pay-price"><span id="payPrice">R$ —</span> <small id="payPeriod">/mês · sem fidelidade</small></p>
 
             <!-- Aviso de segurança: este site NÃO coleta dados de cartão -->
             <div class="pay-secure-note">
@@ -95,5 +98,6 @@
     </footer>
 
     <script src="pagamento.js" defer></script>
+    <script src="fx.js" defer></script>
 </body>
 </html>

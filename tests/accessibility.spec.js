@@ -16,7 +16,7 @@ const scan = async (page) =>
 const onlySerious = (violations) =>
   violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
 
-for (const path of ['/index.html', '/pagamento.html?plano=experiente', '/politica-de-privacidade.html', '/termos-de-uso.html']) {
+for (const path of ['/index.html', '/pagamento.html?plano=brocado', '/politica-de-privacidade.html', '/termos-de-uso.html']) {
   test(`sem violações sérias/críticas de acessibilidade em ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await scan(page);
