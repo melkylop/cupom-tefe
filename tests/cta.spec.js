@@ -3,9 +3,9 @@ const { test, expect } = require('@playwright/test');
 test.describe('CTAs da home', () => {
   test('os botões "QUERO ESSE" levam ao pagamento com o plano certo', async ({ page }) => {
     await page.goto('/index.html');
-    await expect(page.locator('a[href="pagamento.html?plano=iniciante"]')).toHaveCount(1);
-    await expect(page.locator('a[href="pagamento.html?plano=experiente"]')).toHaveCount(1);
-    await expect(page.locator('a[href="pagamento.html?plano=profissional"]')).toHaveCount(1);
+    await expect(page.locator('a[href="pagamento.html?plano=fastio"]')).toHaveCount(1);
+    await expect(page.locator('a[href="pagamento.html?plano=brocado"]')).toHaveCount(1);
+    await expect(page.locator('a[href="pagamento.html?plano=larica"]')).toHaveCount(1);
   });
 
   test('"QUERO SER PARCEIRO" abre o WhatsApp com rel seguro', async ({ page }) => {
@@ -29,13 +29,13 @@ test.describe('CTAs da home', () => {
 
 test.describe('Página de pagamento', () => {
   test('mostra o plano vindo da URL', async ({ page }) => {
-    await page.goto('/pagamento.html?plano=experiente');
-    await expect(page.locator('#payPlanName')).toHaveText('Explorador Experiente');
+    await page.goto('/pagamento.html?plano=brocado');
+    await expect(page.locator('#payPlanName')).toHaveText('Plano Brocado');
     await expect(page.locator('#payPrice')).toHaveText('R$ 39,90');
   });
 
   test('monta o link de WhatsApp com mensagem pré-preenchida', async ({ page }) => {
-    await page.goto('/pagamento.html?plano=iniciante');
+    await page.goto('/pagamento.html?plano=fastio');
     await expect(page.locator('#waHelp')).toHaveAttribute('href', /wa\.me\/\d+\?text=/);
   });
 
@@ -47,7 +47,7 @@ test.describe('Página de pagamento', () => {
   });
 
   test('a página de pagamento está marcada como noindex', async ({ page }) => {
-    await page.goto('/pagamento.html?plano=iniciante');
+    await page.goto('/pagamento.html?plano=fastio');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 });

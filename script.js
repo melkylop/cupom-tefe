@@ -36,13 +36,19 @@
         renderDots();
     };
 
-    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    // Navegação manual também reinicia a contagem do autoplay (e a barra de progresso)
+    const navigate = (index) => {
+        goToSlide(index);
+        restartAutoPlay();
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => navigate(currentSlide - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => navigate(currentSlide + 1));
 
     // Suporte a teclado
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
-        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        if (e.key === 'ArrowLeft') navigate(currentSlide - 1);
+        if (e.key === 'ArrowRight') navigate(currentSlide + 1);
     });
 
     // Suporte a swipe (touch)
@@ -55,7 +61,7 @@
         carousel.addEventListener('touchend', (e) => {
             const diff = e.changedTouches[0].screenX - touchStartX;
             if (Math.abs(diff) > 50) {
-                goToSlide(currentSlide + (diff < 0 ? 1 : -1));
+                navigate(currentSlide + (diff < 0 ? 1 : -1));
             }
         }, { passive: true });
     }
@@ -64,15 +70,31 @@
 
     // Auto-play — pausa ao passar o mouse, quando a aba fica oculta (economia de
     // CPU/bateria, evita travadas) e quando o usuário prefere menos movimento.
+    // O traço do slide ativo vira uma barra de progresso (fx.css) — as classes
+    // abaixo mantêm a barra em sincronia com o timer.
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTOPLAY_MS = 3500;
+    const hero = document.getElementById('hero');
+    if (hero) hero.style.setProperty('--autoplay', AUTOPLAY_MS + 'ms');
     let autoPlay = null;
     const startAutoPlay = () => {
         if (prefersReducedMotion || autoPlay || slides.length < 2) return;
-        autoPlay = setInterval(() => goToSlide(currentSlide + 1), 7000);
+        autoPlay = setInterval(() => goToSlide(currentSlide + 1), AUTOPLAY_MS);
+        if (hero) {
+            hero.classList.add('is-autoplay');
+            hero.classList.remove('is-paused');
+        }
+        renderDots(); // recomeça a barra junto com o timer
     };
     const stopAutoPlay = () => {
         if (autoPlay) { clearInterval(autoPlay); autoPlay = null; }
+        if (hero) hero.classList.add('is-paused');
     };
+    function restartAutoPlay() {
+        if (!autoPlay) return;
+        stopAutoPlay();
+        startAutoPlay();
+    }
     if (carousel) {
         carousel.addEventListener('mouseenter', stopAutoPlay);
         carousel.addEventListener('mouseleave', startAutoPlay);
@@ -85,14 +107,22 @@
     // -------- Steps "Como funciona" --------
     const stepBtns = document.querySelectorAll('.how-step');
     const stepDetails = document.querySelectorAll('.how-detail p');
+    const howDetail = document.getElementById('howDetail');
+    const howStepNum = document.getElementById('howStepNum');
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const step = btn.dataset.step;
-            stepBtns.forEach(b => b.classList.toggle('active', b === btn));
+            stepBtns.forEach(b => {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-pressed', String(b === btn));
+            });
             stepDetails.forEach(p => {
                 p.hidden = p.dataset.step !== step;
             });
+            // "Passo X de 4" + barrinha de progresso (o CSS lê o data-step)
+            if (howDetail) howDetail.dataset.step = step;
+            if (howStepNum) howStepNum.textContent = step;
         });
     });
 

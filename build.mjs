@@ -13,12 +13,15 @@ import { minify as minifyHtml } from 'html-minifier-terser';
 const OUT = 'dist';
 
 const HTML = ['index.html', 'pagamento.html', 'politica-de-privacidade.html', 'termos-de-uso.html'];
-const CSS = ['styles.css'];
-const JS = ['script.js', 'pagamento.js'];
+const CSS = ['styles.css', 'fx.css'];
+const JS = ['script.js', 'pagamento.js', 'fx.js', 'scene3d.js'];
 const COPY = [
-  'favicon.svg', 'site.webmanifest', 'robots.txt', 'sitemap.xml',
+  'favicon.svg', 'favicon-32.png', 'icon-maskable.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
+  'site.webmanifest', 'robots.txt', 'sitemap.xml',
   '_headers', 'vercel.json', '.htaccess', 'nginx-security.conf',
   '.well-known/security.txt',
+  // fotos do topo (WebP, 480 e 960 px)
+  ...['hamburguer', 'pizza', 'acai'].flatMap((n) => [`img/hero-${n}-480.webp`, `img/hero-${n}-960.webp`]),
 ];
 
 // Opções conservadoras: preservam SVG (caseSensitive, keepClosingSlash) e

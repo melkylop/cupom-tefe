@@ -35,6 +35,7 @@ Options -Indexes
 # MIME correto para o manifest e SVG
 AddType application/manifest+json .webmanifest
 AddType image/svg+xml .svg
+AddType image/webp .webp
 
 # Cache de estáticos (ajuste conforme necessidade)
 <IfModule mod_expires.c>
@@ -42,4 +43,6 @@ AddType image/svg+xml .svg
     ExpiresByType text/css "access plus 7 days"
     ExpiresByType application/javascript "access plus 7 days"
     ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
 </IfModule>

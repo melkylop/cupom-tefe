@@ -2,6 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('Carrossel hero', () => {
   test.beforeEach(async ({ page }) => {
+    // Sem a troca automática (7 s): numa máquina lenta ela avançava o slide
+    // antes do clique e deixava estes testes instáveis.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/index.html');
   });
 
