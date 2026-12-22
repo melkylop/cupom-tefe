@@ -41,12 +41,15 @@ HTML/CSS/JS puro, sem framework, pronto para hospedagem estática — agora com 
   (imune a XSS — há teste cobrindo isso).
 - HTTPS forçado (redirect 301) e listagem de diretórios desabilitada nas configs de servidor.
 - `.well-known/security.txt` para divulgação responsável.
+- Link de checkout só é aceito se for `https:` (um link colado errado não vira `javascript:`).
+- **Cadeia de suprimentos:** GitHub Actions fixadas por SHA, checkout do CI sem credenciais
+  persistidas e `npm audit` zerado (inclusive nas dependências de desenvolvimento).
 
 ### LGPD (Lei 13.709/2018)
 - **Política de Privacidade** e **Termos de Uso** completos.
 - **Banner de consentimento de cookies**: o analytics só é carregado **após** o "Aceitar"
   (a função `loadAnalytics()` em `script.js` é o ponto de integração).
-- Disclosure do uso de Google Fonts, provedor de pagamento e WhatsApp.
+- Disclosure do provedor de pagamento e do WhatsApp. As fontes são do próprio site (nenhum dado vai ao Google).
 
 ### SEO
 - `<title>`/`description` otimizados, **Open Graph** e **Twitter Card**, `canonical`, `robots`.
@@ -58,6 +61,10 @@ HTML/CSS/JS puro, sem framework, pronto para hospedagem estática — agora com 
 - Skip link, `:focus-visible`, `aria-expanded`/`aria-label` no menu, `aria-pressed` no som.
 - Menu mobile refatorado (sem o "hack" de `padding-top`), usando `display: contents` para
   preservar o layout desktop. Fecha com clique em link e com **Esc**.
+- Links internos (skip link, menu) levam o **foco do teclado** junto com a rolagem; a home tem `<main>`.
+- O carrossel pausa com o mouse em cima **e** com o foco do teclado dentro dele (WCAG 2.2.2); o swipe
+  só troca de slide se o gesto for mais lateral que vertical.
+- Links de texto sobre o creme usam o vermelho escuro da paleta (`--red-deep`, contraste 5,2:1).
 - `prefers-reduced-motion` respeitado.
 - **Celular, tablet e computador** (testado em iPhone SE/14/Pro Max, Galaxy 360px, Pixel 7, iPad mini/Air em pé e deitado):
 
@@ -155,8 +162,8 @@ de cada `<img>` no `index.html`.
 | Plano (link de pagamento) | Preço | Momento de uso (selo amarelo) | Economia mostrada |
 |---|---|---|---|
 | **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 7,48 por cupom) | 1 date em dobro por semana | até R$ 80/mês* (4 cupons × R$ 20) |
-| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês (= R$ 3,99 por cupom · R$ 1,33 por dia) | Todo fim de semana em dobro | até R$ 200/mês* (10 cupons × R$ 20) |
-| **Brocado anual** (`?plano=brocado-anual`) | R$ 399 por ano, pagamento único (= 2 meses grátis) | — | — |
+| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês (= R$ 3,99 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!") | Todo fim de semana em dobro | até R$ 200/mês* (10 cupons × R$ 20) |
+| **Brocado anual** (`?plano=brocado-anual`) | R$ 438,90 por ano, pagamento único (11 × R$ 39,90 = 1 mês grátis) | — | — |
 | **Larica total** — *VIP* (`?plano=larica`) | R$ 99/mês (preço redondo de luxo) — o **único com cupons ilimitados** (uso justo\*\*) | Todo dia em dobro | sem limite |
 
 \*Nota abaixo dos cards: "Economia estimada com o item grátis de até R$ 20. O valor varia conforme o parceiro."
@@ -165,8 +172,9 @@ de cada `<img>` no `index.html`.
 
 - **Por que assim:** o Larica total a R$ 99 é a âncora alta (o Brocado parece barato perto dele); o
   Fastio a R$ 7,48 por cupom é a "isca" que empurra para o Brocado (R$ 3,99 por cupom, com marca-texto).
-  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (só 33% a mais), +150% de cupons e −47%
-  em cada cupom**. O preço por dia e o "momento de uso" trocam "cupons" por algo concreto; a economia
+  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (33% a mais), +150% de cupons e −47%
+  em cada cupom**. O selo marrom ao lado do nome destaca "R$ 1,33 por dia, mais barato que um
+  cafezinho!". O preço por dia e o "momento de uso" trocam "cupons" por algo concreto; a economia
   em R$ compara o preço com o que a pessoa ganha.
 - **Destaque do Brocado:** no computador (acima de 1100 px) o card fica 4% maior, inclinado e na frente;
   no celular (até 720 px) ele aparece **primeiro**.
@@ -180,24 +188,44 @@ de cada `<img>` no `index.html`.
 - **Links antigos** (`?plano=iniciante`, `experiente`, `profissional`) continuam abrindo o plano certo.
 - **Telas baixas de notebook** (acima de 900 px de largura e até 800 px de altura, ex.: 1366×768 com a
   barra do navegador): os cards ficam mais justos e os 3 cabem inteiros de uma vez.
-- **Para mudar um preço**, altere nos 4 lugares: os cards em `index.html` (seção `#planos`), os dados
+- **Para mudar um preço**, altere nos 5 lugares: os cards em `index.html` (seção `#planos`), os dados
   estruturados (`makesOffer`/`priceRange` no `<head>` do `index.html`), o catálogo `PLANS` em
-  `pagamento.js` e os Termos de Uso (preço do anual). Se mudar preço ou quantidade de cupons, refaça
-  os números do quadro "Comparado ao Fastio". `tests/pricing.spec.js` confere que tudo bate.
+  `pagamento.js` (`price` e `amount`), os valores em `scripts/gerar-pix.mjs` e os Termos de Uso (preço
+  do anual). Depois rode `npm run pix` para refazer os QR Codes. Se mudar preço ou quantidade de
+  cupons, refaça os números do quadro "Comparado ao Fastio". `tests/pricing.spec.js` e
+  `tests/pix.spec.js` conferem que tudo bate.
 - **"Mais escolhido"** só pode ficar enquanto for verdade (Código de Defesa do Consumidor).
 
-## ⚠️ Placeholders a preencher (procure por `TODO`)
+## 💸 Pix (QR Code e Copia e Cola)
+
+- Chave Pix: `sandesmelky@gmail.com`. Cada plano tem o seu QR Code em `img/pix/`, **já com o valor**;
+  sem plano na URL, aparece um QR Code sem valor (o cliente digita).
+- Os QR Codes são gerados no próprio computador por `npm run pix` (`scripts/gerar-pix.mjs`), no padrão
+  BR Code do Banco Central — a chave nunca passa por um site gerador. O "Copia e Cola" é montado pelo
+  `pagamento.js` com os mesmos dados.
+- `tests/pix.spec.js` lê cada QR Code de verdade e confere: igual ao Copia e Cola, CRC válido, chave
+  certa e valor igual ao preço da página.
+- **Trocar a chave Pix:** mude `PIX` em `pagamento.js` **e** em `scripts/gerar-pix.mjs`, mude o
+  `#pixKey`/`#pixCode`/`src` do `#pixQr` em `pagamento.html` e rode `npm run pix` e `npm test`.
+
+## 📇 Dados do responsável
+
+- WhatsApp **(97) 99903-8833** (`5597999038833` nos links), e-mail **iwakatech@gmail.com** (contato,
+  privacidade/DPO e segurança).
+- Identificação exigida pelo Decreto 7.962/2013, art. 2º (nome, CPF ou CNPJ e endereço físico):
+  **Melkyzedek Lopes Sandes**, **CPF 010.701.842-09**, **ET Emmade, 300 – Tefé/AM** — no rodapé de
+  todas as páginas, na Política de Privacidade, nos Termos e no `address` dos dados estruturados do
+  `index.html`. Quando abrir um CNPJ (MEI), troque nesses lugares (`tests/cta.spec.js` confere o rodapé).
+
+## ⚠️ Pendências (procure por `TODO`)
 
 | Onde | O quê |
 |---|---|
-| `index.html`, `pagamento.js`, footer | **Número de WhatsApp** `559700000000` → número real (55 + DDD + número) |
 | `pagamento.js` → `CHECKOUT_URLS` | Link do checkout do seu provedor (Mercado Pago/Stripe/PagSeguro) por plano |
-| `pagamento.html` → `#pixKey` | Sua **chave Pix** real |
-| `politica-de-privacidade.html` | **CNPJ** e e-mail do **Encarregado (DPO)** |
-| `index.html` footer | CNPJ e perfis sociais (Instagram) reais |
+| `index.html` footer | Perfis sociais (Instagram) reais |
 | Todos os arquivos | Trocar o domínio `cupomtefe.com.br` se for outro |
 | Adicionar `og-image.png` (1200×630) | Imagem de compartilhamento social |
-| `.well-known/security.txt` | E-mail de segurança e `Expires` |
+| `.well-known/security.txt` | Renovar o `Expires` (vale até 02/06/2027) |
 
 ---
 
@@ -217,7 +245,7 @@ Escolha o arquivo conforme o host — **eles fazem a CSP/HSTS valerem de verdade
 
 ## 🧪 Rodando localmente e os testes
 
-Pré-requisito: **Node.js 18+**.
+Pré-requisito: **Node.js 22.22+** (o mesmo do CI; o html-validate 11 exige).
 
 ```bash
 npm install                 # instala devDependencies
@@ -237,7 +265,7 @@ seguem sendo a fonte editável). Reduz ~31% **antes** do gzip/brotli do servidor
 ```bash
 npm run build               # gera ./dist minificado
 npm run serve:dist          # serve o dist em http://localhost:8080
-npm run verify:build        # build + roda os 98 testes contra o dist (garante que não quebrou)
+npm run verify:build        # build + roda os 118 testes contra o dist (garante que não quebrou)
 ```
 
 **Publique o conteúdo da pasta `dist/`** (e não os fontes). Os arquivos de cabeçalho
@@ -250,6 +278,10 @@ npm run verify:build        # build + roda os 98 testes contra o dist (garante q
 
 ## 🔤 Nota sobre fontes (privacidade)
 
-As fontes vêm do Google Fonts (CDN). Isso é divulgado na Política de Privacidade. Para hardening
-adicional de LGPD/privacidade, é possível **auto-hospedar** as fontes e remover `fonts.googleapis.com`
-e `fonts.gstatic.com` da CSP — fica como melhoria opcional.
+As fontes (Bagel Fat One, Inter e Caveat, licença SIL OFL 1.1) ficam **hospedadas no próprio site**,
+na pasta `fonts/`, com as licenças em `fonts/OFL-*.txt`. São os mesmos arquivos e recortes que o Google
+Fonts entrega: só o recorte "latin" e, no Bagel Fat One, os recortes com ← → e ●. Resultado: nenhuma
+conexão com servidores do Google (o IP do visitante não vai para terceiros), a CSP ficou só com `'self'`
+para estilos e fontes, e as duas fontes principais são pré-carregadas (`<link rel="preload">`).
+Se o texto do site passar a usar outros caracteres especiais no título (fonte Bagel Fat One), confira se
+o recorte "latin" os cobre.

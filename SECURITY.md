@@ -5,7 +5,7 @@
 Se você encontrou uma falha de segurança, por favor **não a divulgue publicamente**.
 Entre em contato de forma responsável:
 
-- E-mail: **security@cupomtefe.com.br** <!-- TODO: confirmar este endereço -->
+- E-mail: **iwakatech@gmail.com**
 - Inclua: descrição, passos para reproduzir, impacto e, se possível, uma prova de conceito.
 
 Comprometemo-nos a:
@@ -28,3 +28,7 @@ Fora de escopo: ataques de negação de serviço (DoS/DDoS), engenharia social e
   `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`.
 - Nenhum dado de cartão é coletado ou armazenado neste site — pagamentos via provedor PCI-DSS.
 - Tratamento de dados pessoais conforme a LGPD (ver Política de Privacidade).
+- Nenhum recurso de terceiros no carregamento: fontes, imagens e scripts saem do próprio site
+  (CSP com `font-src 'self'` e `style-src 'self'`).
+- Trusted Types obrigatório (`require-trusted-types-for 'script'`): nada de `innerHTML` com texto da URL.
+- CI: GitHub Actions fixadas por SHA, checkout sem credenciais persistidas e `npm audit` sem pendências.

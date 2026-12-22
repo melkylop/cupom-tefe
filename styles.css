@@ -2,6 +2,90 @@
    Cupom Tefé — Cartoon Yellow Edition
    ============================================ */
 
+/* Fontes hospedadas no próprio site (licença SIL OFL 1.1, em fonts/OFL-*.txt).
+   Mesmos arquivos e recortes (unicode-range) que o Google Fonts entrega: só o "latin"
+   e, no Bagel Fat One, os recortes com ← → e ● usados na página. */
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bagel-fat-one-2190.woff2) format('woff2');
+  unicode-range: U+b4, U+20a9, U+20ac, U+2190, U+24d8, U+2502, U+2514, U+2592, U+25c7-25c8, U+2663, U+3060, U+3064, U+3081, U+3088, U+30a3, U+30a6, U+30aa, U+30b5, U+30c7, U+30ca-30cb, U+30d0, U+30e3, U+30e5, U+339e, U+4e09, U+4eac, U+4f5c, U+5167-5168, U+516c, U+51fa, U+5408, U+540d, U+591a, U+5b57, U+6211, U+65b9, U+660e, U+6642, U+6700, U+6b63, U+6e2f, U+7063, U+7532, U+793e, U+81ea, U+8272, U+82b1, U+897f, U+8eca, U+91ce, U+ac38, U+ad76, U+ae84, U+aecc, U+b07d, U+b0b1, U+b215, U+b2a0, U+b310, U+b3d7, U+b52a, U+b618, U+b775, U+b797, U+bcd5, U+bd59, U+be80, U+bea8, U+bed1, U+bee4-bee5, U+c060, U+c2ef, U+c329, U+c3dc, U+c597, U+c5bd, U+c5e5, U+c69c, U+c9d6, U+ca29, U+ca5c, U+ca84, U+cc39, U+cc3b, U+ce89, U+cee5, U+cf65, U+cf85, U+d058, U+d145, U+d22d, U+d325, U+d37d, U+d3ad, U+d769, U+ff0c;
+}
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bagel-fat-one-25cf.woff2) format('woff2');
+  unicode-range: U+2039-203a, U+223c, U+25b3, U+25b7, U+25bd, U+25cf, U+266a, U+3002, U+300b, U+304b, U+3057, U+305f, U+306a-306b, U+307e, U+308a-308b, U+3093, U+30a2, U+30af, U+30b9, U+30c3, U+30c8, U+30e9-30eb, U+33a1, U+4e00, U+524d, U+5357, U+5b50, U+7121, U+884c, U+9751, U+ac94, U+aebe, U+aecd, U+af08, U+af41, U+af49, U+b010, U+b053, U+b109, U+b11b, U+b128, U+b154, U+b291, U+b2e6, U+b301, U+b385, U+b525, U+b5b4, U+b729, U+b72f, U+b738, U+b7ff, U+b837, U+b975, U+ba67, U+bb47, U+bc1f, U+bd90, U+bfd4, U+c27c, U+c324, U+c379, U+c3e0, U+c465, U+c53b, U+c58c, U+c610, U+c653, U+c6cd, U+c813, U+c82f, U+c999, U+c9e0, U+cac4, U+cad3, U+cbd4, U+cc10, U+cc22, U+ccb8, U+ccbc, U+cda5, U+ce84, U+cea3, U+cf67, U+cfe1, U+d241, U+d30d, U+d31c, U+d391, U+d401, U+d479, U+d5c9, U+d5db, U+d649, U+d6d4;
+}
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bagel-fat-one-2192.woff2) format('woff2');
+  unicode-range: U+d7, U+ea, U+fc, U+2192, U+25bc, U+3000, U+3137, U+3145, U+315c, U+7f8e, U+ac13, U+ac71, U+ac90, U+acb8, U+ace7, U+ad7f, U+ae50, U+aef4, U+af34, U+afbc, U+b048, U+b09a, U+b0ad, U+b0bc, U+b113, U+b125, U+b141, U+b20c, U+b2d9, U+b2ed, U+b367, U+b369, U+b374, U+b3cb, U+b4ec, U+b611, U+b760, U+b81b, U+b834, U+b8b0, U+b8e1, U+b989, U+b9d1, U+b9e1, U+b9fa, U+ba4d, U+ba78, U+bb35, U+bb54, U+bbf9, U+bc11, U+bcb3, U+bd05, U+bd95, U+bdd4, U+be10, U+bed0, U+bf51, U+c0d8, U+c232, U+c2b7, U+c2eb, U+c378, U+c500, U+c52c, U+c549, U+c568, U+c598, U+c5c9, U+c61b, U+c639, U+c67c, U+c717, U+c78a, U+c80a, U+c90c-c90d, U+c950, U+c9e7, U+cbe4, U+cca9, U+cce4, U+cdb0, U+ce78, U+ce94, U+ce98, U+cf8c, U+d018, U+d034, U+d0f1, U+d1b1, U+d280, U+d2f8, U+d338, U+d380, U+d3b4, U+d610, U+d69f, U+d6fc, U+d758;
+}
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bagel-fat-one-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/caveat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/caveat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     --yellow: #FFCC00;
     --yellow-warm: #FFB800;
@@ -52,6 +136,10 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     outline-offset: 3px;
     border-radius: 4px;
 }
+/* seções que recebem o foco por um link interno (tabindex="-1", via script.js):
+   o foco vai junto para o próximo Tab, mas sem moldura em volta da seção inteira */
+section[tabindex="-1"]:focus,
+footer[tabindex="-1"]:focus { outline: none; }
 
 /* Conteúdo lido por leitores de tela mas oculto visualmente */
 .visually-hidden {
@@ -265,6 +353,9 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     min-height: calc(100vh - 100px);
     min-height: calc(100svh - 100px);
     padding: 0 48px 80px;
+    /* o slide entra deslizando 30px da direita: sem isto o celular ganha
+       rolagem lateral por um instante (clip não cria área de rolagem) */
+    overflow-x: clip;
 }
 
 .carousel {
@@ -972,6 +1063,44 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     letter-spacing: 0.01em;
 }
 
+/* selo do cafezinho no Brocado: "R$ 1,33 por dia, mais barato que um cafezinho!" */
+.plan-featured .plan-card-head { position: relative; }
+.plan-coffee {
+    position: absolute;
+    top: 14px;
+    right: -8px;
+    width: 146px;
+    padding: 7px 10px 8px;
+    background: #6B3E26;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--cream);
+    text-align: center;
+    transform: rotate(4deg);
+}
+.plan-coffee b {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--yellow);
+    white-space: nowrap;
+}
+.plan-coffee-cup {
+    position: absolute;
+    top: -15px;
+    right: -11px;
+    font-size: 24px;
+    line-height: 1;
+    transform: rotate(14deg);
+}
+
 .plan-card-price {
     display: flex;
     align-items: baseline;
@@ -1483,8 +1612,10 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 14px;
-    opacity: 0.7;
+    /* sem opacidade: o creme apagado sobre o vermelho ficava com contraste 2,5:1 */
 }
+/* nome, CPF e endereço nunca se partem ao meio no celular */
+.footer-copy span { white-space: nowrap; }
 
 /* ============================================
    Responsivo
@@ -1504,6 +1635,8 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     .plan-card-price strong { font-size: 46px; }
     .plan-featured { transform: none; }
     .plan-featured:hover { transform: translate(-4px, -4px); }
+    .plan-coffee { width: 138px; padding: 6px 8px 7px; font-size: 10.5px; }
+    .plan-coffee b { font-size: 13.5px; }
 
     .partner-grid { grid-template-columns: repeat(3, 1fr); }
 
@@ -1520,6 +1653,14 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     .burst-text em { font-size: 7cqi; }
     .burst-text strong { font-size: 17cqi; }
     .slide-desc { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* 901–959 (celular deitado, janela estreita): "BROCADO" e o selo do cafezinho
+   não cabem lado a lado; o selo desce para baixo do título, como no tablet */
+@media (min-width: 901px) and (max-width: 959px) {
+    .plan-coffee { position: static; width: auto; margin-top: 8px; transform: rotate(-1.5deg); }
+    .plan-coffee b { display: inline; font-size: 13px; white-space: normal; }
+    .plan-coffee-cup { position: static; display: inline; margin-right: 4px; font-size: 15px; transform: none; }
 }
 
 /* ---------- Tablet em pé e celular (até 900): menu hambúrguer; topo sem espaço vazio ---------- */
@@ -1633,6 +1774,9 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     .plan-deal .plan-deal-vs { font-size: 15px; }
     .plan-deal-stat b { display: inline; font-size: 17px; }
     .plan-annual { font-size: 12px; }
+    .plan-coffee { position: static; width: auto; margin-top: 8px; transform: rotate(-1.5deg); }
+    .plan-coffee b { display: inline; font-size: 13px; white-space: normal; }
+    .plan-coffee-cup { position: static; display: inline; margin-right: 4px; font-size: 15px; transform: none; }
     .plan-luxe li { font-size: 13px; }
     .featured-tag,
     .luxe-tag { font-size: 12px; padding: 5px 14px; }
@@ -1880,7 +2024,7 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
 .legal .legal-updated {
     font-family: var(--font-hand);
     font-size: 20px;
-    color: var(--red);
+    color: var(--red-deep);
     margin-bottom: 32px;
     display: block;
 }
@@ -1902,7 +2046,8 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
 .legal p { margin-bottom: 14px; }
 .legal ul, .legal ol { margin: 0 0 16px 22px; }
 .legal li { margin-bottom: 8px; }
-.legal a { color: var(--red); font-weight: 600; text-decoration: underline; }
+/* links de texto sobre o creme: vermelho escuro da paleta (contraste 5,2:1, AA) */
+.legal a { color: var(--red-deep); font-weight: 600; text-decoration: underline; }
 .legal strong { font-weight: 700; }
 
 /* Página de pagamento */
@@ -1966,6 +2111,26 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     user-select: all;
 }
 
+/* QR Code Pix: fundo branco e margem clara, que os leitores dos bancos precisam */
+.pix-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.pix-qr img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border: var(--border);
+    border-radius: 14px;
+    padding: 6px;
+}
+.pix-qr figcaption { font-size: 14px; font-weight: 700; text-align: center; }
+.pay-option .pix-key { font-size: 14px; margin-top: 14px; overflow-wrap: anywhere; }
+
 .pay-btn {
     display: inline-flex;
     align-items: center;
@@ -2005,7 +2170,7 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
     margin-top: 8px;
     color: var(--ink);
 }
-.pay-fineprint a { color: var(--red); font-weight: 600; text-decoration: underline; }
+.pay-fineprint a { color: var(--red-deep); font-weight: 600; text-decoration: underline; }
 
 /* Páginas internas no celular: mais espaço útil, preço sem "·" solto, botões inteiros */
 @media (max-width: 720px) {

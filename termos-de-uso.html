@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#FFCC00">
@@ -14,9 +14,9 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Fontes hospedadas no próprio site (sem Google): as duas principais são pré-carregadas -->
+    <link rel="preload" href="fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="fx.css">
 </head>
@@ -35,7 +35,7 @@
             <a href="index.html" class="page-back">← Voltar ao início</a>
 
             <h1>Termos de Uso</h1>
-            <span class="legal-updated">Última atualização: 21 de dezembro de 2026</span>
+            <span class="legal-updated">Última atualização: 22 de dezembro de 2026</span>
 
             <p>Estes Termos regem o uso do site e do serviço de assinatura <strong>Cupom Tefé</strong>. Ao se cadastrar ou utilizar o serviço, você declara que leu e concorda com estas condições.</p>
 
@@ -49,7 +49,8 @@
             <ul>
                 <li>Os planos e valores vigentes são os exibidos no site no momento da contratação.</li>
                 <li>Nos planos mensais (Fastio, Brocado e Larica total), a cobrança é mensal e recorrente, conforme o meio de pagamento escolhido.</li>
-                <li>O plano <strong>Brocado anual</strong> custa R$&nbsp;399,00 em pagamento único e dá 12 meses de acesso ao plano Brocado (o equivalente a 2 mensalidades grátis). A renovação só acontece com a sua confirmação.</li>
+                <li>O plano <strong>Brocado anual</strong> custa R$&nbsp;438,90 em pagamento único e dá 12 meses de acesso ao plano Brocado (o equivalente a 1 mensalidade grátis). A renovação só acontece com a sua confirmação.</li>
+                <li>No Pix, o pagamento vai para a chave informada na página de pagamento; confira no app do banco o nome do recebedor antes de confirmar.</li>
                 <li>Pagamentos por cartão são processados por provedor certificado; não armazenamos os dados do seu cartão.</li>
                 <li>Eventuais reajustes serão comunicados previamente.</li>
             </ul>
@@ -86,7 +87,8 @@
             <p>Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro da comarca de <strong>Tefé/AM</strong> para dirimir eventuais controvérsias, salvo disposição legal em contrário aplicável ao consumidor.</p>
 
             <h2>12. Contato</h2>
-            <p>Dúvidas sobre estes Termos: <a href="mailto:contato@cupomtefe.com.br">contato@cupomtefe.com.br</a>.</p>
+            <p>O serviço é oferecido por <strong>Cupom Tefé</strong>, nome comercial de <strong>Melkyzedek Lopes Sandes</strong>, pessoa física inscrita no CPF nº <strong>010.701.842-09</strong>, com endereço na ET Emmade, 300, Tefé/AM.</p>
+            <p>Dúvidas sobre estes Termos: <a href="mailto:iwakatech@gmail.com">iwakatech@gmail.com</a> ou WhatsApp <a href="https://wa.me/5597999038833" target="_blank" rel="noopener noreferrer">(97) 99903-8833</a>.</p>
         </article>
     </main>
 
@@ -97,7 +99,7 @@
                 <span aria-hidden="true">·</span>
                 <a href="termos-de-uso.html">Termos de Uso</a>
             </nav>
-            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM</div>
+            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM<br><span>Melkyzedek Lopes Sandes</span>&nbsp;· <span>CPF 010.701.842-09</span>&nbsp;· <span>ET Emmade, 300 – Tefé/AM</span></div>
         </div>
     </footer>
 

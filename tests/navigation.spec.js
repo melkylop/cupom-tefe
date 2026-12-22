@@ -46,4 +46,32 @@ test.describe('Acessibilidade estrutural', () => {
     await page.goto('/index.html');
     await expect(page.locator('a.skip-link')).toHaveAttribute('href', '#hero');
   });
+
+  test('o skip link leva o foco do teclado para o conteúdo (o próximo Tab não volta ao menu)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/index.html');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('a.skip-link')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#hero')).toBeFocused();
+    await page.keyboard.press('Tab');
+    const inHero = await page.evaluate(() => document.getElementById('hero').contains(document.activeElement));
+    expect(inHero).toBe(true);
+  });
+
+  test('o link "Planos" do menu leva o foco para a seção de planos', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/index.html');
+    await page.locator('.topnav a[href="#planos"]').first().click();
+    await expect(page.locator('#planos')).toBeFocused();
+    await expect(page.locator('#planos')).toBeInViewport();
+  });
+
+  test('a home tem um único <main> com as seções (e o rodapé fora dele)', async ({ page }) => {
+    await page.goto('/index.html');
+    await expect(page.locator('main')).toHaveCount(1);
+    await expect(page.locator('main #hero')).toHaveCount(1);
+    await expect(page.locator('main #planos')).toHaveCount(1);
+    await expect(page.locator('main footer')).toHaveCount(0);
+  });
 });
