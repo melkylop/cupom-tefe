@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#FFCC00">
@@ -14,9 +14,9 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Fontes hospedadas no próprio site (sem Google): as duas principais são pré-carregadas -->
+    <link rel="preload" href="fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="fx.css">
 </head>
@@ -35,7 +35,7 @@
             <a href="index.html" class="page-back">← Voltar ao início</a>
 
             <h1>Política de Privacidade</h1>
-            <span class="legal-updated">Última atualização: 2 de junho de 2026</span>
+            <span class="legal-updated">Última atualização: 21 de dezembro de 2026</span>
 
             <p>Esta Política descreve como o <strong>Cupom Tefé</strong> trata seus dados pessoais, em conformidade com a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)</strong>. Ao usar nosso site e serviços, você concorda com as práticas aqui descritas.</p>
 
@@ -70,7 +70,6 @@
                 <li><strong>Provedor de pagamento</strong> (ex.: Mercado Pago, Stripe, PagSeguro) — para processar a assinatura.</li>
                 <li><strong>Provedor de hospedagem</strong> — para servir o site.</li>
                 <li><strong>WhatsApp (Meta)</strong> — quando você opta por falar conosco por esse canal.</li>
-                <li><strong>Google Fonts</strong> — as fontes do site são carregadas a partir dos servidores do Google, que pode receber seu IP. Não há cookies de rastreamento nesse carregamento.</li>
             </ul>
             <p>Não vendemos seus dados pessoais.</p>
 

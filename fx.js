@@ -60,8 +60,9 @@
     };
     const wake = () => { if (!rafId) rafId = requestAnimationFrame(frame); };
 
-    /* Ponteiro global (somente mouse/caneta) */
-    const P = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
+    /* Ponteiro global (somente mouse/caneta). Começa em 0,0: só é lido depois de
+       um pointermove, e ler innerWidth aqui forçava um layout da página inteira. */
+    const P = { x: 0, y: 0, active: false };
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
         P.x = e.clientX; P.y = e.clientY; P.active = true;
@@ -225,7 +226,7 @@
     };
     const splitKerned = (node) => {
         const chars = split(node);
-        if (chars.length) { kernGroups.push(chars); applyKerning(chars); }
+        if (chars.length) kernGroups.push(chars); // o kerning é aplicado no fim (uma passada só)
         return chars;
     };
     $$('.big-title').forEach((t) => { splitKerned(t); t.setAttribute('data-rubber', ''); });
@@ -641,6 +642,11 @@
             return again;
         });
     }
+
+    // Kerning de todos os títulos numa passada só, depois de todas as mudanças
+    // no DOM acima: medir no meio delas obrigava o navegador a fazer o layout
+    // da página inteira duas vezes no carregamento.
+    kernGroups.forEach(applyKerning);
 
     wake();
 })();

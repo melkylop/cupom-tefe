@@ -515,9 +515,14 @@
 
             // Com o cursor sobre o modelo (ou arrastando), ele "olha" para o cursor
             // e é iluminado por ele; fora disso, volta à pose e à luz de repouso.
-            const r = this.canvas.getBoundingClientRect();
-            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            // (o retângulo só é lido com o cursor perto: ler a cada quadro obrigava
+            //  o navegador a refazer o layout da página em todo quadro)
             const near = G.active && (s.hoverOn || s.drag);
+            let cx = 0, cy = 0;
+            if (near) {
+                const r = this.canvas.getBoundingClientRect();
+                cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+            }
             let tx = 0, ty = 0;
             if (near && !reduce) { tx = clamp((G.x - cx) / 700, -1, 1); ty = clamp((G.y - cy) / 520, -1, 1); }
             s.lookX = damp(s.lookX, tx, 3, dt);

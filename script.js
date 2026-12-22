@@ -55,12 +55,17 @@
     const carousel = document.getElementById('carousel');
     if (carousel) {
         let touchStartX = 0;
+        let touchStartY = 0;
         carousel.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
         }, { passive: true });
         carousel.addEventListener('touchend', (e) => {
             const diff = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diff) > 50) {
+            const diffY = e.changedTouches[0].screenY - touchStartY;
+            // só conta como swipe se o gesto for mais lateral que vertical
+            // (rolar a página com o dedo meio torto não troca o slide)
+            if (Math.abs(diff) > 50 && Math.abs(diff) > Math.abs(diffY)) {
                 navigate(currentSlide + (diff < 0 ? 1 : -1));
             }
         }, { passive: true });
@@ -95,12 +100,33 @@
         stopAutoPlay();
         startAutoPlay();
     }
+    // Pausa com o mouse em cima e com o foco do teclado dentro do topo (WCAG 2.2.2);
+    // só volta a girar quando os dois saem.
+    let hovering = false;
+    let keyboardInside = false;
+    const resumeAutoPlay = () => {
+        if (!hovering && !keyboardInside && !document.hidden) startAutoPlay();
+    };
     if (carousel) {
-        carousel.addEventListener('mouseenter', stopAutoPlay);
-        carousel.addEventListener('mouseleave', startAutoPlay);
+        carousel.addEventListener('mouseenter', () => { hovering = true; stopAutoPlay(); });
+        carousel.addEventListener('mouseleave', () => { hovering = false; resumeAutoPlay(); });
+    }
+    if (hero) {
+        hero.addEventListener('focusin', (e) => {
+            let viaKeyboard = false;
+            try { viaKeyboard = e.target.matches(':focus-visible'); } catch (_) { /* navegador antigo */ }
+            if (!viaKeyboard) return;
+            keyboardInside = true;
+            stopAutoPlay();
+        });
+        hero.addEventListener('focusout', (e) => {
+            if (!keyboardInside || (e.relatedTarget && hero.contains(e.relatedTarget))) return;
+            keyboardInside = false;
+            resumeAutoPlay();
+        });
     }
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopAutoPlay(); else startAutoPlay();
+        if (document.hidden) stopAutoPlay(); else resumeAutoPlay();
     });
     startAutoPlay();
 
@@ -190,7 +216,13 @@
             if (!target) return;
             e.preventDefault();
             const top = target.getBoundingClientRect().top + window.scrollY - 20;
-            window.scrollTo({ top, behavior: 'smooth' });
+            window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            // leva o foco do teclado junto: sem isto o "Pular para o conteúdo" e o
+            // menu deixavam o próximo Tab de volta no topo da página
+            if (!target.matches('a[href], button, input, select, textarea, summary, [tabindex]')) {
+                target.setAttribute('tabindex', '-1');
+            }
+            target.focus({ preventScroll: true });
         });
     });
 

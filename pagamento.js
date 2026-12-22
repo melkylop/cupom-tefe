@@ -67,7 +67,10 @@
     const checkoutLink = $('checkoutLink');
     if (checkoutLink) {
         const url = (plan && CHECKOUT_URLS[key]) ? CHECKOUT_URLS[key] : '';
-        if (url) {
+        // só aceita endereço https completo (um link colado errado não vira javascript:/http:)
+        let safe = false;
+        try { safe = new URL(url).protocol === 'https:'; } catch (_) { /* vazio ou inválido */ }
+        if (safe) {
             checkoutLink.href = url;
         } else {
             const section = checkoutLink.closest('.pay-option');
@@ -79,13 +82,16 @@
     const copyBtn = $('copyPix');
     const pixKey = $('pixKey');
     if (copyBtn && pixKey) {
+        // guardado uma vez só: com dois cliques rápidos o botão ficava preso em "copiada"
+        const original = copyBtn.textContent;
+        let restore = 0;
         copyBtn.addEventListener('click', async () => {
             const value = pixKey.textContent.trim();
             try {
                 await navigator.clipboard.writeText(value);
-                const original = copyBtn.textContent;
                 copyBtn.textContent = 'Chave copiada ✓';
-                setTimeout(() => { copyBtn.textContent = original; }, 2000);
+                clearTimeout(restore);
+                restore = setTimeout(() => { copyBtn.textContent = original; }, 2000);
             } catch (_) {
                 // Fallback: seleciona o texto para cópia manual
                 const range = document.createRange();

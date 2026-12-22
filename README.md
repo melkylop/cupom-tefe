@@ -41,12 +41,15 @@ HTML/CSS/JS puro, sem framework, pronto para hospedagem estática — agora com 
   (imune a XSS — há teste cobrindo isso).
 - HTTPS forçado (redirect 301) e listagem de diretórios desabilitada nas configs de servidor.
 - `.well-known/security.txt` para divulgação responsável.
+- Link de checkout só é aceito se for `https:` (um link colado errado não vira `javascript:`).
+- **Cadeia de suprimentos:** GitHub Actions fixadas por SHA, checkout do CI sem credenciais
+  persistidas e `npm audit` zerado (inclusive nas dependências de desenvolvimento).
 
 ### LGPD (Lei 13.709/2018)
 - **Política de Privacidade** e **Termos de Uso** completos.
 - **Banner de consentimento de cookies**: o analytics só é carregado **após** o "Aceitar"
   (a função `loadAnalytics()` em `script.js` é o ponto de integração).
-- Disclosure do uso de Google Fonts, provedor de pagamento e WhatsApp.
+- Disclosure do provedor de pagamento e do WhatsApp. As fontes são do próprio site (nenhum dado vai ao Google).
 
 ### SEO
 - `<title>`/`description` otimizados, **Open Graph** e **Twitter Card**, `canonical`, `robots`.
@@ -58,6 +61,10 @@ HTML/CSS/JS puro, sem framework, pronto para hospedagem estática — agora com 
 - Skip link, `:focus-visible`, `aria-expanded`/`aria-label` no menu, `aria-pressed` no som.
 - Menu mobile refatorado (sem o "hack" de `padding-top`), usando `display: contents` para
   preservar o layout desktop. Fecha com clique em link e com **Esc**.
+- Links internos (skip link, menu) levam o **foco do teclado** junto com a rolagem; a home tem `<main>`.
+- O carrossel pausa com o mouse em cima **e** com o foco do teclado dentro dele (WCAG 2.2.2); o swipe
+  só troca de slide se o gesto for mais lateral que vertical.
+- Links de texto sobre o creme usam o vermelho escuro da paleta (`--red-deep`, contraste 5,2:1).
 - `prefers-reduced-motion` respeitado.
 - **Celular, tablet e computador** (testado em iPhone SE/14/Pro Max, Galaxy 360px, Pixel 7, iPad mini/Air em pé e deitado):
 
@@ -218,7 +225,7 @@ Escolha o arquivo conforme o host — **eles fazem a CSP/HSTS valerem de verdade
 
 ## 🧪 Rodando localmente e os testes
 
-Pré-requisito: **Node.js 18+**.
+Pré-requisito: **Node.js 22.22+** (o mesmo do CI; o html-validate 11 exige).
 
 ```bash
 npm install                 # instala devDependencies
@@ -238,7 +245,7 @@ seguem sendo a fonte editável). Reduz ~31% **antes** do gzip/brotli do servidor
 ```bash
 npm run build               # gera ./dist minificado
 npm run serve:dist          # serve o dist em http://localhost:8080
-npm run verify:build        # build + roda os 99 testes contra o dist (garante que não quebrou)
+npm run verify:build        # build + roda os 107 testes contra o dist (garante que não quebrou)
 ```
 
 **Publique o conteúdo da pasta `dist/`** (e não os fontes). Os arquivos de cabeçalho
@@ -251,6 +258,10 @@ npm run verify:build        # build + roda os 99 testes contra o dist (garante q
 
 ## 🔤 Nota sobre fontes (privacidade)
 
-As fontes vêm do Google Fonts (CDN). Isso é divulgado na Política de Privacidade. Para hardening
-adicional de LGPD/privacidade, é possível **auto-hospedar** as fontes e remover `fonts.googleapis.com`
-e `fonts.gstatic.com` da CSP — fica como melhoria opcional.
+As fontes (Bagel Fat One, Inter e Caveat, licença SIL OFL 1.1) ficam **hospedadas no próprio site**,
+na pasta `fonts/`, com as licenças em `fonts/OFL-*.txt`. São os mesmos arquivos e recortes que o Google
+Fonts entrega: só o recorte "latin" e, no Bagel Fat One, os recortes com ← → e ●. Resultado: nenhuma
+conexão com servidores do Google (o IP do visitante não vai para terceiros), a CSP ficou só com `'self'`
+para estilos e fontes, e as duas fontes principais são pré-carregadas (`<link rel="preload">`).
+Se o texto do site passar a usar outros caracteres especiais no título (fonte Bagel Fat One), confira se
+o recorte "latin" os cobre.

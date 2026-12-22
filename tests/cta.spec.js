@@ -50,4 +50,23 @@ test.describe('Página de pagamento', () => {
     await page.goto('/pagamento.html?plano=fastio');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
+
+  test('copiar a chave Pix: dois cliques rápidos não prendem o botão em "copiada"', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.clock.install();
+    await page.goto('/pagamento.html?plano=brocado');
+    const btn = page.locator('#copyPix');
+    await btn.click();
+    await expect(btn).toHaveText('Chave copiada ✓');
+    await btn.click();
+    await expect(btn).toHaveText('Chave copiada ✓');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@cupomtefe.com.br');
+    await page.clock.fastForward(2100);
+    await expect(btn).toHaveText('Copiar chave Pix');
+  });
+
+  test('sem link de checkout configurado, a opção de cartão fica escondida', async ({ page }) => {
+    await page.goto('/pagamento.html?plano=brocado');
+    await expect(page.locator('#checkoutLink')).toBeHidden();
+  });
 });

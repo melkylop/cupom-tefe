@@ -53,7 +53,7 @@ test.describe('Planos — preços e âncoras', () => {
 
   test('o selo do cafezinho não cobre o nome, o preço nem o selo "Mais escolhido"', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // sem animação de entrada
-    for (const [w, h] of [[1366, 605], [1024, 768], [768, 1024], [390, 844]]) {
+    for (const [w, h] of [[1366, 605], [1024, 768], [915, 412], [901, 600], [768, 1024], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/index.html');
       await page.evaluate(() => document.fonts.ready);

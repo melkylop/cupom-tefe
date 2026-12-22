@@ -20,6 +20,10 @@ const COPY = [
   'site.webmanifest', 'robots.txt', 'sitemap.xml',
   '_headers', 'vercel.json', '.htaccess', 'nginx-security.conf',
   '.well-known/security.txt',
+  // fontes hospedadas no próprio site + licenças
+  ...['bagel-fat-one-latin', 'bagel-fat-one-2190', 'bagel-fat-one-2192', 'bagel-fat-one-25cf', 'caveat-latin', 'inter-latin']
+    .map((n) => `fonts/${n}.woff2`),
+  ...['bagelfatone', 'inter', 'caveat'].map((n) => `fonts/OFL-${n}.txt`),
   // fotos do topo (WebP, 480 e 960 px)
   ...['hamburguer', 'pizza', 'acai'].flatMap((n) => [`img/hero-${n}-480.webp`, `img/hero-${n}-960.webp`]),
 ];

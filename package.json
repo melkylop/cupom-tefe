@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Landing page do Cupom Tefé — assinatura compre 1, leve 2 em Tefé/AM.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "scripts": {
     "serve": "http-server -p 8080 -c-1 .",
     "serve:dist": "http-server dist -p 8080 -c-1",
@@ -21,7 +24,7 @@
     "cross-env": "^7.0.3",
     "esbuild": "^0.25.12",
     "html-minifier-terser": "^7.2.0",
-    "html-validate": "^9.0.0",
+    "html-validate": "^11.30.0",
     "http-server": "^14.1.1"
   }
 }
