@@ -1149,7 +1149,7 @@ footer[tabindex="-1"]:focus { outline: none; }
     color: var(--ink);
 }
 .plan-card-price .plan-unit span { font: inherit; color: inherit; white-space: nowrap; }
-/* marca-texto no preço por cupom do plano do meio: quase metade do Nível 01 */
+/* marca-texto no preço por cupom do plano do meio: mais barato que no Nível 01 */
 .plan-card-price .plan-unit mark {
     padding: 1px 6px;
     margin-left: -2px;
@@ -1157,6 +1157,35 @@ footer[tabindex="-1"]:focus { outline: none; }
     border-radius: 6px;
     color: var(--ink);
 }
+
+/* preço de fundador (Brocado e Larica total): selo + preço normal riscado, logo acima do preço */
+.plan-card-price .plan-founder {
+    flex-basis: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.plan-founder b {
+    display: inline-block;
+    margin: 1px 6px 1px 0;
+    padding: 2px 9px;
+    background: var(--red-deep);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cream);
+    white-space: nowrap;
+}
+.plan-founder s {
+    font-weight: 700;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+}
+.plan-luxe .plan-card-price .plan-founder { color: var(--cream); }
+.plan-luxe .plan-founder b { background: var(--gold); color: var(--ink); }
 
 /* o "empurrão" do plano do meio: os 3 números contra o Fastio, em destaque */
 .plan-deal {
@@ -1366,19 +1395,20 @@ footer[tabindex="-1"]:focus { outline: none; }
    do navegador): os cards ficam mais justos para caber inteiros na tela */
 @media (min-width: 901px) and (max-height: 800px) {
     .plan-cards { gap: 24px; }
-    .plan-card { padding: 14px 22px; }
+    .plan-card { padding: 12px 22px; }
     .plan-card-head { margin-bottom: 6px; }
     .plan-tier { font-size: 18px; }
     .plan-card-head h3 { font-size: clamp(22px, 1.9vw, 26px); }
     .plan-card-price { padding: 6px 0 4px; margin-bottom: 8px; }
     .plan-card-price strong { font-size: 44px; }
+    .plan-founder b { padding: 1px 8px; }
     .plan-moment { margin-bottom: 8px; padding: 4px 12px; font-size: 14px; }
     .plan-save { margin-bottom: 6px; }
-    .plan-deal { margin: 6px 0 6px; padding-top: 12px; }
+    .plan-deal { margin: 5px 0 4px; padding-top: 12px; }
     .plan-deal-stat b { font-size: 20px; }
-    .plan-featured li { padding: 2px 0; }
-    .plan-annual { margin-top: 6px; }
+    .plan-annual { margin-top: 4px; }
     .plan-card li { padding: 3px 0; font-size: 14px; }
+    .plan-featured li { padding: 1px 0; }
     .plan-luxe li { padding: 2px 0; }
     .plan-card ul { margin-bottom: 10px; }
     .plan-card .plan-btn { padding: 9px 20px; }

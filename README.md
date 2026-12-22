@@ -159,20 +159,29 @@ de cada `<img>` no `index.html`.
 
 ## 💰 Preços e âncoras de preço
 
-| Plano (link de pagamento) | Preço | Momento de uso (selo amarelo) | Economia mostrada |
-|---|---|---|---|
-| **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 7,48 por cupom) | 1 date em dobro por semana | até R$ 80/mês* (4 cupons × R$ 20) |
-| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês (= R$ 3,99 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!") | Todo fim de semana em dobro | até R$ 200/mês* (10 cupons × R$ 20) |
-| **Brocado anual** (`?plano=brocado-anual`) | R$ 438,90 por ano, pagamento único (11 × R$ 39,90 = 1 mês grátis) | — | — |
-| **Larica total** — *VIP* (`?plano=larica`) | R$ 99/mês (preço redondo de luxo) — o **único com cupons ilimitados** (uso justo\*\*) | Todo dia em dobro | sem limite |
+| Plano (link de pagamento) | Preço | Cupons | Momento de uso (selo amarelo) | Economia mostrada |
+|---|---|---|---|---|
+| **Fastio** (`?plano=fastio`) | R$ 29,90/mês (= R$ 9,97 por cupom) | 3 cupons liberados | — | até R$ 210/mês* (3 × R$ 70) |
+| **Brocado** — *Mais escolhido* (`?plano=brocado`) | R$ 39,90/mês, **preço de fundador** (normal ~~R$ 69,90~~) · = R$ 7,98 por cupom · selo "R$ 1,33 por dia, mais barato que um cafezinho!" | 5 cupons liberados | Todo fim de semana em dobro | até R$ 350/mês* (5 × R$ 70) |
+| **Brocado anual** (`?plano=brocado-anual`) | R$ 438,90 por ano, pagamento único (valor de 11 mensalidades, 12 meses de acesso; o card **não** anuncia "mês grátis") | — | — | — |
+| **Larica total** — *VIP* (`?plano=larica`) | R$ 99,90/mês, **preço de fundador** (normal ~~R$ 149,90~~) | acesso total, cupons ilimitados (uso justo\*\*) | Todo dia em dobro | sem limite |
 
-\*Nota abaixo dos cards: "Economia estimada com o item grátis de até R$ 20. O valor varia conforme o parceiro."
+\*Nota abaixo dos cards: "Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de
+R$ 55). O valor varia conforme o parceiro." A conta é **cupons × R$ 70** (o item grátis mais caro). Se
+os preços dos parceiros mudarem, refaça a conta nos cards e na nota (CDC, art. 37: propaganda enganosa).
+
+Na mesma nota: "Os cupons do Fastio e do Brocado são liberados todo início de mês e não acumulam." No
+início de cada mês o saldo é zerado (também na pergunta "Os cupons acumulam?" e nos Termos, seção 5).
+
+**Preço de fundador:** nos cards do Brocado e do Larica total, um selo "Preço de fundador" e o preço
+normal riscado (`.plan-founder`, abaixo do preço). Os Termos de Uso (seção 3) dizem o mesmo. O preço
+riscado só é honesto se ele for mesmo cobrado depois da fase de fundador.
 
 \*\*"Uso justo: até 1 cupom por parceiro por dia" (também nos Termos de Uso, seção 5).
 
-- **Por que assim:** o Larica total a R$ 99 é a âncora alta (o Brocado parece barato perto dele); o
-  Fastio a R$ 7,48 por cupom é a "isca" que empurra para o Brocado (R$ 3,99 por cupom, com marca-texto).
-  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (33% a mais), +150% de cupons e −47%
+- **Por que assim:** o Larica total a R$ 99,90 é a âncora alta (o Brocado parece barato perto dele); o
+  Fastio a R$ 9,97 por cupom é a "isca" que empurra para o Brocado (R$ 7,98 por cupom, com marca-texto).
+  O quadro "Comparado ao Fastio" destaca os números: **+R$ 10 (33% a mais), +67% de cupons e −20%
   em cada cupom**. O selo marrom ao lado do nome destaca "R$ 1,33 por dia, mais barato que um
   cafezinho!". O preço por dia e o "momento de uso" trocam "cupons" por algo concreto; a economia
   em R$ compara o preço com o que a pessoa ganha.
@@ -191,7 +200,7 @@ de cada `<img>` no `index.html`.
 - **Para mudar um preço**, altere nos 5 lugares: os cards em `index.html` (seção `#planos`), os dados
   estruturados (`makesOffer`/`priceRange` no `<head>` do `index.html`), o catálogo `PLANS` em
   `pagamento.js` (`price` e `amount`), os valores em `scripts/gerar-pix.mjs` e os Termos de Uso (preço
-  do anual). Depois rode `npm run pix` para refazer os QR Codes. Se mudar preço ou quantidade de
+  do anual e preços normais de fundador). Depois rode `npm run pix` para refazer os QR Codes. Se mudar preço ou quantidade de
   cupons, refaça os números do quadro "Comparado ao Fastio". `tests/pricing.spec.js` e
   `tests/pix.spec.js` conferem que tudo bate.
 - **"Mais escolhido"** só pode ficar enquanto for verdade (Código de Defesa do Consumidor).
@@ -265,7 +274,7 @@ seguem sendo a fonte editável). Reduz ~31% **antes** do gzip/brotli do servidor
 ```bash
 npm run build               # gera ./dist minificado
 npm run serve:dist          # serve o dist em http://localhost:8080
-npm run verify:build        # build + roda os 118 testes contra o dist (garante que não quebrou)
+npm run verify:build        # build + roda os 121 testes contra o dist (garante que não quebrou)
 ```
 
 **Publique o conteúdo da pasta `dist/`** (e não os fontes). Os arquivos de cabeçalho

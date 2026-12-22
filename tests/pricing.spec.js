@@ -2,9 +2,9 @@ const { test, expect } = require('@playwright/test');
 
 // Preços e âncoras de preço dos planos (Fastio · Brocado · Larica total)
 const PLANS = [
-  { name: 'FASTIO', price: '29,90', moment: '1 date em dobro por semana', save: /até R\$\s80 por mês\*/ },
-  { name: 'BROCADO', price: '39,90', moment: 'Todo fim de semana em dobro', save: /até R\$\s200 por mês\*/ },
-  { name: 'LARICA TOTAL', price: '99', moment: 'Todo dia em dobro', save: /sem limite/ },
+  { name: 'FASTIO', price: '29,90', moment: null, save: /até R\$\s210 por mês\*/ },
+  { name: 'BROCADO', price: '39,90', moment: 'Todo fim de semana em dobro', save: /até R\$\s350 por mês\*/ },
+  { name: 'LARICA TOTAL', price: '99,90', moment: 'Todo dia em dobro', save: /sem limite/ },
 ];
 
 test.describe('Planos — preços e âncoras', () => {
@@ -16,7 +16,8 @@ test.describe('Planos — preços e âncoras', () => {
       const card = cards.nth(i);
       await expect(card.locator('h3')).toHaveText(p.name);
       await expect(card.locator('.plan-card-price strong')).toHaveText(p.price);
-      await expect(card.locator('.plan-moment')).toHaveText(p.moment);
+      if (p.moment) await expect(card.locator('.plan-moment')).toHaveText(p.moment);
+      else await expect(card.locator('.plan-moment')).toHaveCount(0);
       await expect(card.locator('.plan-save')).toHaveText(p.save);
     }
     // os nomes antigos não aparecem mais
@@ -34,12 +35,54 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(page.locator('main')).toContainText('até 1 cupom por parceiro por dia');
   });
 
-  test('a economia "até R$ X" bate com a nota (item grátis de até R$ 20)', async ({ page }) => {
+  test('cupons liberados por plano, sem "1 + 1" nos cards', async ({ page }) => {
     await page.goto('/index.html');
-    await expect(page.locator('.plan-footnote')).toContainText('até R$ 20');
-    // 4 cupons × R$ 20 = R$ 80 · 10 cupons × R$ 20 = R$ 200
-    await expect(page.locator('.plan-card').nth(0)).toContainText('4 cupons');
-    await expect(page.locator('.plan-card').nth(1)).toContainText('10 cupons');
+    const cards = page.locator('.plan-card');
+    await expect(cards.nth(0).locator('li')).toHaveText(['✦ 3 cupons liberados', '✦ Ofertas mensais']);
+    await expect(cards.nth(1).locator('li').first()).toHaveText('✦ 5 cupons liberados');
+    await expect(cards.nth(2).locator('li').first()).toHaveText('✦ Acesso total');
+    await expect(page.locator('#planos')).not.toContainText(/1\s*\+\s*1/);
+    await expect(cards.nth(0)).not.toContainText(/lanchonete|date/i);
+  });
+
+  test('a economia "até R$ X" bate com a nota (item grátis de até R$ 70)', async ({ page }) => {
+    await page.goto('/index.html');
+    const note = page.locator('.plan-footnote');
+    await expect(note).toContainText('*Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de R$ 55).');
+    // cupons × R$ 70: Fastio 3 × 70 = 210 · Brocado 5 × 70 = 350
+    const cards = page.locator('.plan-card');
+    for (const [i, coupons] of [[0, 3], [1, 5]]) {
+      await expect(cards.nth(i)).toContainText(`${coupons} cupons liberados`);
+      await expect(cards.nth(i).locator('.plan-save b')).toHaveText(`R$ ${coupons * 70}`);
+    }
+  });
+
+  test('os cupons não acumulam: zeram todo início de mês (cards, FAQ e Termos)', async ({ page }) => {
+    await page.goto('/index.html');
+    await expect(page.locator('.plan-footnote')).toContainText('liberados todo início de mês e não acumulam');
+    const faq = page.locator('.faq details', { hasText: 'Os cupons acumulam?' });
+    await expect(faq).toContainText('Todo início de mês o saldo de cupons é zerado');
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const qa = ld.map((t) => JSON.parse(t)).flatMap((d) => d.mainEntity || [])
+      .find((q) => q.name === 'Os cupons acumulam?');
+    expect(qa.acceptedAnswer.text).toContain('Todo início de mês o saldo de cupons é zerado');
+    await page.goto('/termos-de-uso.html');
+    await expect(page.locator('main')).toContainText('todo início de mês o saldo é zerado');
+  });
+
+  test('Brocado e Larica total mostram o preço de fundador e o preço normal riscado', async ({ page }) => {
+    await page.goto('/index.html');
+    const cards = page.locator('.plan-card');
+    await expect(cards.nth(0).locator('.plan-founder')).toHaveCount(0); // Fastio não tem
+    for (const [i, normal] of [[1, 'R$ 69,90'], [2, 'R$ 149,90']]) {
+      const founder = cards.nth(i).locator('.plan-card-price .plan-founder');
+      await expect(founder).toHaveText(`Preço de fundador preço normal ${normal}`);
+      await expect(founder.locator('s')).toHaveText(normal);
+      await expect(founder.locator('s')).toHaveCSS('text-decoration-line', 'line-through');
+    }
+    await page.goto('/termos-de-uso.html');
+    await expect(page.locator('main')).toContainText('são preços de fundador');
+    await expect(page.locator('main')).toContainText('R$ 69,90 e R$ 149,90 por mês');
   });
 
   test('o Brocado destaca o preço por dia (R$ 39,90 ÷ 30): mais barato que um cafezinho', async ({ page }) => {
@@ -86,18 +129,18 @@ test.describe('Planos — preços e âncoras', () => {
     await page.goto('/index.html');
     const brl = (cents) => (Math.round(cents) / 100).toFixed(2).replace('.', ',');
     const cards = page.locator('.plan-card');
-    await expect(cards.nth(0).locator('.plan-unit')).toHaveText(`= R$ ${brl(2990 / 4)} por cupom`); // 7,48
-    await expect(cards.nth(1).locator('.plan-unit mark')).toHaveText(`= R$ ${brl(3990 / 10)} por cupom`); // 3,99
+    await expect(cards.nth(0).locator('.plan-unit')).toHaveText(`= R$ ${brl(2990 / 3)} por cupom`); // 9,97
+    await expect(cards.nth(1).locator('.plan-unit mark')).toHaveText(`= R$ ${brl(3990 / 5)} por cupom`); // 7,98
   });
 
   test('os números em destaque do Brocado batem com os cards', async ({ page }) => {
     await page.goto('/index.html');
-    const fastio = { price: 29.9, coupons: 4 };
-    const brocado = { price: 39.9, coupons: 10 };
+    const fastio = { price: 29.9, coupons: 3 };
+    const brocado = { price: 39.9, coupons: 5 };
     const diff = Math.round(brocado.price - fastio.price); // R$ 10
     const pricePct = Math.round(((brocado.price / fastio.price) - 1) * 100); // 33
-    const couponPct = Math.round(((brocado.coupons / fastio.coupons) - 1) * 100); // 150
-    const perCoupon = Math.round((1 - (brocado.price / brocado.coupons) / (fastio.price / fastio.coupons)) * 100); // 47
+    const couponPct = Math.round(((brocado.coupons / fastio.coupons) - 1) * 100); // 67
+    const perCoupon = Math.round((1 - (brocado.price / brocado.coupons) / (fastio.price / fastio.coupons)) * 100); // 20
     const deal = page.locator('.plan-featured .plan-deal');
     await expect(deal.locator('.plan-deal-vs')).toHaveText('Comparado ao Fastio:');
     await expect(deal.locator('.plan-deal-stat')).toHaveText([
@@ -132,12 +175,12 @@ test.describe('Planos — preços e âncoras', () => {
     expect(tops[0]).toBeLessThan(tops[2]); // e o Larica total por último
   });
 
-  test('o Larica total é o card de luxo, com mais benefícios e preço redondo', async ({ page }) => {
+  test('o Larica total é o card de luxo, com mais benefícios', async ({ page }) => {
     await page.goto('/index.html');
     const luxe = page.locator('.plan-card').nth(2);
     await expect(luxe).toHaveClass(/plan-luxe/);
     await expect(luxe.locator('.luxe-tag')).toHaveText('Pra quem quer esbanjar');
-    await expect(luxe.locator('.plan-card-price')).toHaveText(/R\$\s*99\s*\/mês/);
+    await expect(luxe.locator('.plan-card-price')).toContainText(/R\$\s*99,90\s*\/mês/);
     await expect(luxe.locator('li')).toHaveCount(8);
     for (const perk of ['Selo VIP dourado no app', 'Presente no mês do seu aniversário',
       'Combos e brindes exclusivos', 'Convites para degustações e lançamentos']) {
@@ -146,18 +189,20 @@ test.describe('Planos — preços e âncoras', () => {
     await expect(luxe.getByRole('link', { name: 'QUERO SER VIP' })).toHaveAttribute('href', 'pagamento.html?plano=larica');
   });
 
-  test('o Brocado anual sai por R$ 438,90 (1 mês grátis) e abre o pagamento certo', async ({ page }) => {
+  test('o Brocado anual sai por R$ 438,90 (11 mensalidades, sem anunciar "mês grátis") e abre o pagamento certo', async ({ page }) => {
     await page.goto('/index.html');
-    expect(Math.round(39.9 * 11 * 100)).toBe(43890); // 11 mensalidades = 12 meses com 1 grátis
+    expect(Math.round(39.9 * 11 * 100)).toBe(43890); // valor de 11 mensalidades
+    await expect(page.locator('main')).not.toContainText(/m[êe]s gr[áa]tis/i);
     const annual = page.locator('.plan-featured .plan-annual');
-    await expect(annual).toHaveText('ou R$ 438,90 por ano: 1 mês grátis →');
+    await expect(annual).toHaveText('ou R$ 438,90 por ano →');
     await annual.click();
     await expect(page).toHaveURL(/pagamento\.html\?plano=brocado-anual$/);
     await expect(page.locator('#payPlanName')).toHaveText('Plano Brocado anual');
     await expect(page.locator('#payPrice')).toHaveText('R$ 438,90');
-    await expect(page.locator('#payPeriod')).toHaveText('/ano · pagamento único · 1 mês grátis');
+    await expect(page.locator('#payPeriod')).toHaveText('/ano · pagamento único');
     await page.goto('/termos-de-uso.html');
-    await expect(page.locator('main')).toContainText('custa R$ 438,90 em pagamento único');
+    await expect(page.locator('main')).toContainText('custa R$ 438,90 em pagamento único (o valor de 11 mensalidades');
+    await expect(page.locator('main')).not.toContainText(/m[êe]s gr[áa]tis|mensalidade gr[áa]tis/i);
   });
 
   test('links antigos (?plano=experiente etc.) continuam funcionando', async ({ page }) => {
@@ -176,10 +221,10 @@ test.describe('Planos — preços e âncoras', () => {
       'Plano Fastio': '29.90',
       'Plano Brocado': '39.90',
       'Plano Brocado anual': '438.90',
-      'Plano Larica total': '99.00',
+      'Plano Larica total': '99.90',
     });
 
-    for (const [key, price] of [['fastio', 'R$ 29,90'], ['brocado', 'R$ 39,90'], ['larica', 'R$ 99,00']]) {
+    for (const [key, price] of [['fastio', 'R$ 29,90'], ['brocado', 'R$ 39,90'], ['larica', 'R$ 99,90']]) {
       await page.goto(`/pagamento.html?plano=${key}`);
       await expect(page.locator('#payPrice')).toHaveText(price);
       await expect(page.locator('#payPeriod')).toHaveText('/mês · sem fidelidade');

@@ -13,7 +13,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import qrcode from 'qrcode-generator';
 
 const PIX = { key: 'sandesmelky@gmail.com', name: 'CUPOM TEFE', city: 'TEFE' };
-const AMOUNTS = { fastio: '29.90', brocado: '39.90', 'brocado-anual': '438.90', larica: '99.00' };
+const AMOUNTS = { fastio: '29.90', brocado: '39.90', 'brocado-anual': '438.90', larica: '99.90' };
 
 // --- BR Code: campos no formato ID + tamanho (2 dígitos) + valor, fechados por um CRC16 ---
 const tlv = (id, value) => id + String(value.length).padStart(2, '0') + value;
