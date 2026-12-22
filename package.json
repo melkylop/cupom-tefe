@@ -10,6 +10,7 @@
     "serve": "http-server -p 8080 -c-1 .",
     "serve:dist": "http-server dist -p 8080 -c-1",
     "build": "node build.mjs",
+    "pix": "node scripts/gerar-pix.mjs",
     "test": "playwright test",
     "test:dist": "cross-env SERVE_DIR=dist playwright test",
     "test:ui": "playwright test --ui",
@@ -25,6 +26,8 @@
     "esbuild": "^0.25.12",
     "html-minifier-terser": "^7.2.0",
     "html-validate": "^11.30.0",
-    "http-server": "^14.1.1"
+    "http-server": "^14.1.1",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
   }
 }

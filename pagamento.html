@@ -56,10 +56,16 @@
             <!-- Opção 1: Pix -->
             <section class="pay-option" aria-labelledby="opt-pix">
                 <h2 id="opt-pix"><span aria-hidden="true">⚡</span> Pix (mais rápido)</h2>
-                <p>Copie a chave Pix abaixo, pague o valor do plano e envie o comprovante pelo WhatsApp para ativarmos sua assinatura.</p>
-                <!-- TODO: troque pela sua chave Pix real (CNPJ, e-mail ou telefone) -->
-                <div class="pix-code" id="pixKey">contato@cupomtefe.com.br</div>
-                <button type="button" class="pay-btn pay-btn-copy" id="copyPix">Copiar chave Pix</button>
+                <p>No app do seu banco, escolha <strong>Pix → Ler QR Code</strong> e aponte a câmera para o código. Está no celular? Toque em <strong>Copiar código Pix</strong> e cole em <strong>Pix → Copia e Cola</strong>.</p>
+                <!-- QR Codes gerados por `npm run pix` (scripts/gerar-pix.mjs); o pagamento.js troca pelo do plano escolhido -->
+                <figure class="pix-qr">
+                    <img id="pixQr" src="img/pix/pix.svg?v=B807" width="220" height="220" alt="QR Code Pix do Cupom Tefé">
+                    <figcaption id="pixAmount">Digite o valor do seu plano no app do banco.</figcaption>
+                </figure>
+                <div class="pix-code" id="pixCode">00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com5204000053039865802BR5910CUPOM TEFE6004TEFE62070503***6304B807</div>
+                <button type="button" class="pay-btn pay-btn-copy" id="copyPix">Copiar código Pix</button>
+                <p class="pix-key">Chave Pix (e-mail): <strong id="pixKey">sandesmelky@gmail.com</strong></p>
+                <p>Depois de pagar, envie o comprovante pelo WhatsApp para ativarmos sua assinatura.</p>
                 <a class="pay-btn pay-btn-wa" id="waPix" href="#" target="_blank" rel="noopener noreferrer">Enviar comprovante no WhatsApp</a>
             </section>
 
@@ -93,7 +99,7 @@
                 <span aria-hidden="true">·</span>
                 <a href="termos-de-uso.html">Termos de Uso</a>
             </nav>
-            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM</div>
+            <div class="footer-copy">© 2026 Cupom Tefé · feito em Tefé/AM · CPF 010.701.842-09</div>
         </div>
     </footer>
 

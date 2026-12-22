@@ -2109,6 +2109,26 @@ footer[tabindex="-1"]:focus { outline: none; }
     user-select: all;
 }
 
+/* QR Code Pix: fundo branco e margem clara, que os leitores dos bancos precisam */
+.pix-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.pix-qr img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border: var(--border);
+    border-radius: 14px;
+    padding: 6px;
+}
+.pix-qr figcaption { font-size: 14px; font-weight: 700; text-align: center; }
+.pay-option .pix-key { font-size: 14px; margin-top: 14px; overflow-wrap: anywhere; }
+
 .pay-btn {
     display: inline-flex;
     align-items: center;

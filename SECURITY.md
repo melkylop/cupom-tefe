@@ -5,7 +5,7 @@
 Se você encontrou uma falha de segurança, por favor **não a divulgue publicamente**.
 Entre em contato de forma responsável:
 
-- E-mail: **security@cupomtefe.com.br** <!-- TODO: confirmar este endereço -->
+- E-mail: **iwakatech@gmail.com**
 - Inclua: descrição, passos para reproduzir, impacto e, se possível, uma prova de conceito.
 
 Comprometemo-nos a:

@@ -188,24 +188,44 @@ de cada `<img>` no `index.html`.
 - **Links antigos** (`?plano=iniciante`, `experiente`, `profissional`) continuam abrindo o plano certo.
 - **Telas baixas de notebook** (acima de 900 px de largura e até 800 px de altura, ex.: 1366×768 com a
   barra do navegador): os cards ficam mais justos e os 3 cabem inteiros de uma vez.
-- **Para mudar um preço**, altere nos 4 lugares: os cards em `index.html` (seção `#planos`), os dados
+- **Para mudar um preço**, altere nos 5 lugares: os cards em `index.html` (seção `#planos`), os dados
   estruturados (`makesOffer`/`priceRange` no `<head>` do `index.html`), o catálogo `PLANS` em
-  `pagamento.js` e os Termos de Uso (preço do anual). Se mudar preço ou quantidade de cupons, refaça
-  os números do quadro "Comparado ao Fastio". `tests/pricing.spec.js` confere que tudo bate.
+  `pagamento.js` (`price` e `amount`), os valores em `scripts/gerar-pix.mjs` e os Termos de Uso (preço
+  do anual). Depois rode `npm run pix` para refazer os QR Codes. Se mudar preço ou quantidade de
+  cupons, refaça os números do quadro "Comparado ao Fastio". `tests/pricing.spec.js` e
+  `tests/pix.spec.js` conferem que tudo bate.
 - **"Mais escolhido"** só pode ficar enquanto for verdade (Código de Defesa do Consumidor).
 
-## ⚠️ Placeholders a preencher (procure por `TODO`)
+## 💸 Pix (QR Code e Copia e Cola)
+
+- Chave Pix: `sandesmelky@gmail.com`. Cada plano tem o seu QR Code em `img/pix/`, **já com o valor**;
+  sem plano na URL, aparece um QR Code sem valor (o cliente digita).
+- Os QR Codes são gerados no próprio computador por `npm run pix` (`scripts/gerar-pix.mjs`), no padrão
+  BR Code do Banco Central — a chave nunca passa por um site gerador. O "Copia e Cola" é montado pelo
+  `pagamento.js` com os mesmos dados.
+- `tests/pix.spec.js` lê cada QR Code de verdade e confere: igual ao Copia e Cola, CRC válido, chave
+  certa e valor igual ao preço da página.
+- **Trocar a chave Pix:** mude `PIX` em `pagamento.js` **e** em `scripts/gerar-pix.mjs`, mude o
+  `#pixKey`/`#pixCode`/`src` do `#pixQr` em `pagamento.html` e rode `npm run pix` e `npm test`.
+
+## 📇 Dados do responsável
+
+- WhatsApp **(97) 99903-8833** (`5597999038833` nos links), e-mail **iwakatech@gmail.com** (contato,
+  privacidade/DPO e segurança).
+- Identificação por **CPF 010.701.842-09** (pessoa física, permitido pelo Decreto 7.962/2013, art. 2º)
+  no rodapé de todas as páginas, na Política de Privacidade e nos Termos. Quando abrir um CNPJ (MEI),
+  troque nesses lugares.
+
+## ⚠️ Pendências (procure por `TODO`)
 
 | Onde | O quê |
 |---|---|
-| `index.html`, `pagamento.js`, footer | **Número de WhatsApp** `559700000000` → número real (55 + DDD + número) |
 | `pagamento.js` → `CHECKOUT_URLS` | Link do checkout do seu provedor (Mercado Pago/Stripe/PagSeguro) por plano |
-| `pagamento.html` → `#pixKey` | Sua **chave Pix** real |
-| `politica-de-privacidade.html` | **CNPJ** e e-mail do **Encarregado (DPO)** |
-| `index.html` footer | CNPJ e perfis sociais (Instagram) reais |
+| Rodapé, Política e Termos | **Nome completo** do responsável e **endereço físico** (Decreto 7.962/2013, art. 2º) |
+| `index.html` footer | Perfis sociais (Instagram) reais |
 | Todos os arquivos | Trocar o domínio `cupomtefe.com.br` se for outro |
 | Adicionar `og-image.png` (1200×630) | Imagem de compartilhamento social |
-| `.well-known/security.txt` | E-mail de segurança e `Expires` |
+| `.well-known/security.txt` | Renovar o `Expires` (vale até 02/06/2027) |
 
 ---
 
@@ -245,7 +265,7 @@ seguem sendo a fonte editável). Reduz ~31% **antes** do gzip/brotli do servidor
 ```bash
 npm run build               # gera ./dist minificado
 npm run serve:dist          # serve o dist em http://localhost:8080
-npm run verify:build        # build + roda os 107 testes contra o dist (garante que não quebrou)
+npm run verify:build        # build + roda os 118 testes contra o dist (garante que não quebrou)
 ```
 
 **Publique o conteúdo da pasta `dist/`** (e não os fontes). Os arquivos de cabeçalho
