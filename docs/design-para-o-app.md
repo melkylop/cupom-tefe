@@ -241,15 +241,17 @@ marcadores de lista), **→** (setas em links), **×** (selo "2×"). Confira se 
 2. **Nome** — Bagel 22–28 px, caixa alta: "BROCADO".
 3. *(só Brocado)* **Selo do cafezinho** (5.5).
 4. **Bloco de preço** entre duas linhas tracejadas de 3 px: "R$" (Bagel 24) + número (Bagel 52,
-   `red`) + centavos (Bagel 24) + "/mês" (Inter 16, 600). Abaixo, "= R$ 3,99 por cupom" em Inter 14
+   `red`) + centavos (Bagel 24) + "/mês" (Inter 16, 600). Abaixo, "= R$ 7,98 por cupom" em Inter 14
    700 — no Brocado esse trecho tem **marca-texto amarelo** (fundo `yellow`, raio 6).
-5. **Chip do momento** — pílula `yellow`, borda 3 px, Bagel 15, sombra `2 2 0`, inclinada −1,5°:
-   "Todo fim de semana em dobro".
-6. **Economia** — Inter 15 600 com o valor em Bagel 20 `red-deep`: "Economize até **R$ 200** por mês*".
+   *(só Brocado e Larica total)* Na última linha do bloco, o **aviso de fundador** (5.15): selo
+   "PREÇO DE FUNDADOR" + "preço normal ~~R$ 69,90~~".
+5. *(Brocado e Larica total)* **Chip do momento** — pílula `yellow`, borda 3 px, Bagel 15, sombra
+   `2 2 0`, inclinada −1,5°: "Todo fim de semana em dobro". O Fastio **não** tem chip.
+6. **Economia** — Inter 15 600 com o valor em Bagel 20 `red-deep`: "Economize até **R$ 350** por mês*".
 7. *(só Brocado)* **Caixa "Comparado ao Fastio"** (5.6).
 8. **Benefícios** — lista sem marcadores nativos, cada item começa com "✦ ", Inter 15 500.
-9. **Botão** (5.1) e, no Brocado, o link do anual logo abaixo: "ou **R$ 438,90 por ano**: 1 mês
-   grátis →" (Inter 14 600, sublinhado de 2 px, valor em `red-deep`).
+9. **Botão** (5.1) e, no Brocado, o link do anual logo abaixo: "ou **R$ 438,90 por ano** →"
+   (Inter 14 600, sublinhado de 2 px, valor em `red-deep`).
 
 ### 5.4 Chips, tags e selos
 
@@ -271,8 +273,8 @@ lado a lado em Bagel 22 `red-deep` com legenda Inter 12 700:
 | Número | Legenda |
 |---|---|
 | **+R$ 10** | 33% a mais |
-| **+150%** | de cupons |
-| **−47%** | em cada cupom |
+| **+67%** | de cupons |
+| **−20%** | em cada cupom |
 
 ### 5.7 Passos "Como funciona"
 
@@ -333,6 +335,20 @@ Fundo `red`, borda superior 5 px `ink`, textos `cream`. Planeta no topo, frase e
 "© 2026 Cupom Tefé · feito em Tefé/AM" e, na linha de baixo, "Melkyzedek Lopes Sandes · CPF
 010.701.842-09 · ET Emmade, 300 – Tefé/AM" (identificação exigida por lei; mostre também no app).
 
+### 5.15 Aviso de preço de fundador (Brocado e Larica total)
+
+Última linha do bloco de preço (5.3), logo abaixo do preço — nunca no topo do card, onde o selo do
+cafezinho (5.5) cobriria o texto. Uma linha só, que pode quebrar em duas no celular:
+
+- **Selo** "PREÇO DE FUNDADOR": pílula sem borda, fundo `red-deep`, texto `cream`, Inter 11 px 800,
+  caixa alta, espaçamento 0,05 em, padding 2 × 9 px. No card VIP: fundo `gold`, texto `ink`.
+- **Preço normal riscado**: "preço normal ~~R$ 69,90~~" (Larica total: ~~R$ 149,90~~) em Inter 13 600,
+  cor `ink` (VIP: `cream`). O valor vem em 700, riscado com traço `red` de 2 px. "preço normal" e o
+  valor ficam sempre juntos na mesma linha.
+- Leitor de tela: o texto é lido como está ("Preço de fundador, preço normal R$ 69,90"); o risco é só
+  visual, por isso as palavras "preço normal" são obrigatórias.
+- O Fastio **não** tem esse aviso.
+
 ---
 
 ## 6. Telas do app (mapeadas a partir do site)
@@ -360,33 +376,42 @@ sempre em cards `cream`/`white` com borda e sombra dura.
 |---|---|---|---|
 | Nível | Nível 01 | Nível 02 | Nível 03 · VIP |
 | Tag | — | Mais escolhido | Pra quem quer esbanjar |
-| Preço | R$ 29,90/mês | R$ 39,90/mês | R$ 99/mês |
-| Por cupom | = R$ 7,48 por cupom | = R$ 3,99 por cupom (marca-texto) | — |
-| Momento | 1 date em dobro por semana | Todo fim de semana em dobro | Todo dia em dobro |
-| Economia | Economize até R$ 80 por mês* | Economize até R$ 200 por mês* | Economia sem limite |
+| Preço | R$ 29,90/mês | R$ 39,90/mês | R$ 99,90/mês |
+| Preço de fundador | — | sim · normal ~~R$ 69,90~~ | sim · normal ~~R$ 149,90~~ |
+| Por cupom | = R$ 9,97 por cupom | = R$ 7,98 por cupom (marca-texto) | — |
+| Momento | — (sem chip) | Todo fim de semana em dobro | Todo dia em dobro |
+| Economia | Economize até R$ 210 por mês* | Economize até R$ 350 por mês* | Economia sem limite |
 | Botão | QUERO ESSE | QUERO ESSE | QUERO SER VIP |
 
 Benefícios:
 
-- **Fastio:** ✦ 4 cupons "1 + 1" por mês · ✦ Acesso a lanchonetes · ✦ Ofertas mensais
-- **Brocado:** ✦ 10 cupons "1 + 1" por mês · ✦ Todas as categorias · ✦ Ofertas mensais ·
+- **Fastio:** ✦ 3 cupons liberados · ✦ Ofertas mensais
+- **Brocado:** ✦ 5 cupons liberados · ✦ Todas as categorias · ✦ Ofertas mensais ·
   ✦ Atendimento via WhatsApp — mais o selo do cafezinho (5.5) e a caixa "Comparado ao Fastio" (5.6)
-- **Brocado anual:** R$ 438,90 por ano, pagamento único, **1 mês grátis**; desistência em até 7 dias
+- **Brocado anual:** R$ 438,90 por ano (valor de 11 mensalidades, 12 meses de acesso), pagamento
+  único; desistência em até 7 dias
   com reembolso integral; renovação só com confirmação do cliente.
-- **Larica total:** ✦ Tudo do nível 2 · ✦ Cupons ilimitados** · ✦ Ofertas semanais e acesso
+- **Larica total:** ✦ Acesso total · ✦ Cupons ilimitados** · ✦ Ofertas semanais e acesso
   antecipado · ✦ Atendimento VIP prioritário no WhatsApp · ✦ Selo VIP dourado no app · ✦ Presente no
   mês do seu aniversário · ✦ Combos e brindes exclusivos · ✦ Convites para degustações e lançamentos
 
 Notas (abaixo dos cards):
 
 - "Planos mensais sem multa · cancele quando quiser · Brocado também no anual" (Caveat 22).
-- "*Economia estimada com o item grátis de até R$ 20. O valor varia conforme o parceiro."
+- "*Economia estimada com o item grátis de até R$ 70 (a média nos parceiros é de R$ 55). O valor varia
+  conforme o parceiro." (conta: cupons × R$ 70)
+- "Os cupons do Fastio e do Brocado são liberados todo início de mês e não acumulam."
 - "**Uso justo: até 1 cupom por parceiro por dia."
 
 Regras de texto já decididas pelo dono:
 
 - Escreva "33% a mais" — **nunca** "só 33% a mais".
-- O anual dá **1** mês grátis (não 2).
+- Os cards **não** usam "1 + 1"; os cupons aparecem como "N cupons liberados".
+- O anual custa o valor de **11** mensalidades (R$ 438,90) e dá 12 meses, mas **não** escreva
+  "mês grátis" no card.
+- Os cupons **não acumulam**: todo início de mês o saldo é zerado e o plano libera os cupons do novo
+  mês. No app, mostre o saldo do mês e a data em que ele zera.
+- Brocado e Larica total mostram o **preço de fundador** com o preço normal riscado (5.15).
 - "Mais escolhido" só pode aparecer enquanto for verdade (Código de Defesa do Consumidor).
 - O preço precisa ser **igual em todo lugar** (cards, pagamento, Termos, Pix).
 
@@ -426,8 +451,8 @@ semana." / botão "QUERO SER PARCEIRO".
   segundos. No Brocado anual, você pode desistir em até 7 dias com reembolso integral.
 - **Em quais bairros funciona?** Cupom Tefé atende toda a cidade de Tefé/AM. Nossos parceiros estão
   nos principais bairros, e novos chegam toda semana.
-- **Os cupons acumulam?** Os cupons são liberados mês a mês conforme o plano. Não acumulam para o mês
-  seguinte — aproveite enquanto vale.
+- **Os cupons acumulam?** Não. Todo início de mês o saldo de cupons é zerado e o seu plano libera os
+  cupons do novo mês. Os que sobrarem não passam para o mês seguinte — aproveite enquanto vale.
 - **Quais formas de pagamento?** Cartão de crédito, débito recorrente e Pix automático. Tudo com
   criptografia.
 
@@ -451,7 +476,7 @@ O site usa o **BR Code estático** do Banco Central. Dados:
 
 - chave `sandesmelky@gmail.com` · nome `CUPOM TEFE` · cidade `TEFE` (sem acentos, máx. 25 e 15
   caracteres);
-- valores: Fastio `29.90`, Brocado `39.90`, Brocado anual `438.90`, Larica total `99.00`;
+- valores: Fastio `29.90`, Brocado `39.90`, Brocado anual `438.90`, Larica total `99.90`;
 - sem plano → código sem o campo de valor.
 
 Algoritmo (JavaScript / React Native):
@@ -512,7 +537,7 @@ String pixPayload([String? amount]) {
 | Fastio | `00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com520400005303986540529.905802BR5910CUPOM TEFE6004TEFE62070503***6304FDD8` |
 | Brocado | `00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com520400005303986540539.905802BR5910CUPOM TEFE6004TEFE62070503***63041739` |
 | Brocado anual | `00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com5204000053039865406438.905802BR5910CUPOM TEFE6004TEFE62070503***63045E1A` |
-| Larica total | `00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com520400005303986540599.005802BR5910CUPOM TEFE6004TEFE62070503***6304E0C8` |
+| Larica total | `00020126430014br.gov.bcb.pix0121sandesmelky@gmail.com520400005303986540599.905802BR5910CUPOM TEFE6004TEFE62070503***6304F535` |
 
 O CRC foi conferido com o exemplo oficial do manual do Banco Central. Para desenhar o QR Code use
 qualquer biblioteca de QR (nível de correção **M**, margem branca de 4 módulos). Os SVGs prontos do
